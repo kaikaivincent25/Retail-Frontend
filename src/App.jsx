@@ -32,7 +32,16 @@ import Orders from "./pages/Orders/Orders";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 function ProtectedRoute({ children, allowedRoles }) {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <main className="route-loading" aria-live="polite" aria-busy="true">
+        <div className="route-loading-spinner" aria-hidden="true" />
+        <p>Loading your workspace…</p>
+      </main>
+    );
+  }
 
   if (!user) {
     return <Navigate to="/login" replace />;

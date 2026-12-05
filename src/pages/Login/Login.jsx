@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { extractErrorMessage } from "../../services/errorHandling";
 import "./Login.css";
 
 function Login() {
@@ -25,8 +26,7 @@ function Login() {
         navigate("/dashboard");
       }
     } catch (err) {
-      const detail = err.response?.data?.detail;
-      setError(detail || "Login failed. Please try again.");
+      setError(extractErrorMessage(err));
     } finally {
       setLoading(false);
     }

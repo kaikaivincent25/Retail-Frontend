@@ -16,6 +16,58 @@ export function AuthProvider({ children }) {
     const stored = localStorage.getItem("token");
     return stored ? decodeUser(stored) : null;
   });
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("token")));
+
+  function decodeUser(rawToken) {
+    try {
+      const payload = jwtDecode(rawToken);
+      const id = Number(payload?.sub);
+      if (!Number.isInteger(id) || id <= 0 || !payload?.role || (payload.exp && payload.exp * 1000 <= Date.now())) {
+        return null;
+      }
+      return { id, role: payload.role };
+    } catch {
+      return null;
+    }
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function hydrateSession() {
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      const decoded = decodeUser(token);
+      if (!decoded) {
+        localStorage.removeItem("token");
+        setToken(null);
+        setUser(null);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await api.get("/auth/me");
+        if (!cancelled) {
+          setUser(response.data);
+        }
+      } catch {
+        // The API interceptor handles expired sessions. Keep the decoded user
+        // while an offline device is starting so cached/offline workflows work.
+        if (!cancelled) setUser(decoded);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    hydrateSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   useEffect(() => {
     if (!token) return undefined;
@@ -31,15 +83,6 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener("online", refreshCatalog);
   }, [token]);
 
-  function decodeUser(rawToken) {
-    try {
-      const payload = jwtDecode(rawToken);
-      return { id: Number(payload.sub), role: payload.role };
-    } catch {
-      return null;
-    }
-  }
-
   async function login(username, password) {
     const form = new URLSearchParams();
     form.append("username", username);
@@ -51,24 +94,28 @@ export function AuthProvider({ children }) {
 
     const { access_token } = response.data;
     localStorage.setItem("token", access_token);
+    setLoading(true);
     setToken(access_token);
-    setUser(decodeUser(access_token));
     syncOutbox().catch((err) => {
       console.error("Failed to resume syncing queued sales after login.", err);
     });
-    return decodeUser(access_token);
+    const nextUser = decodeUser(access_token);
+    setUser(nextUser);
+    return nextUser;
   }
 
   async function signup(payload) {
     const response = await api.post("/auth/signup", payload);
     const { access_token } = response.data;
     localStorage.setItem("token", access_token);
+    setLoading(true);
     setToken(access_token);
-    setUser(decodeUser(access_token));
     syncOutbox().catch((err) => {
       console.error("Failed to resume syncing queued sales after signup.", err);
     });
-    return decodeUser(access_token);
+    const nextUser = decodeUser(access_token);
+    setUser(nextUser);
+    return nextUser;
   }
 
   async function logout() {
@@ -113,7 +160,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ token, user, login, logout, signup, completeShopDeletion }}>
+    <AuthContext.Provider value={{ token, user, loading, login, logout, signup, completeShopDeletion }}>
       {children}
     </AuthContext.Provider>
   );
