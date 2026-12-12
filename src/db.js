@@ -84,7 +84,7 @@ export async function getCatalogStatus() {
 
 export async function getCachedSession() {
   const entry = await db.settings.get('active-session')
-  return entry?.token === localStorage.getItem('token') ? entry.session : null
+  return entry?.token === localStorage.getItem('retail_access_token') ? entry.session : null
 }
 
 export async function cacheSession(session) {
@@ -94,7 +94,7 @@ export async function cacheSession(session) {
   }
   await db.settings.put({
     key: 'active-session',
-    token: localStorage.getItem('token'),
+    token: localStorage.getItem('retail_access_token'),
     session,
   })
 }

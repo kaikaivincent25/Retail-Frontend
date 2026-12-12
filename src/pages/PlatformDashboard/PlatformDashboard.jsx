@@ -160,7 +160,7 @@ function PlatformDashboard() {
   }
 
   function signOut() {
-    platformApi.post("/platform/auth/logout").catch(() => {});
+    localStorage.removeItem("platform_access_token");
     navigate("/platform/login", { replace: true });
   }
 

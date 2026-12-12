@@ -6,6 +6,9 @@ const platformApi = axios.create({
 });
 
 platformApi.interceptors.request.use((config) => {
+  const token = localStorage.getItem("platform_access_token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+
   const csrf = document.cookie
     .split("; ")
     .find((entry) => entry.startsWith("csrf_token="))

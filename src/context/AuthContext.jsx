@@ -58,9 +58,10 @@ export function AuthProvider({ children }) {
     form.append("username", username);
     form.append("password", password);
 
-    await api.post("/auth/login", form, {
+    const response = await api.post("/auth/login", form, {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
     });
+    localStorage.setItem("retail_access_token", response.data.access_token);
 
     const me = await api.get("/auth/me");
     localStorage.setItem("retail_user", JSON.stringify(me.data));
@@ -72,7 +73,8 @@ export function AuthProvider({ children }) {
   }
 
   async function signup(payload) {
-    await api.post("/auth/signup", payload);
+    const response = await api.post("/auth/signup", payload);
+    localStorage.setItem("retail_access_token", response.data.access_token);
     const me = await api.get("/auth/me");
     localStorage.setItem("retail_user", JSON.stringify(me.data));
     setUser(me.data);
@@ -93,12 +95,12 @@ export function AuthProvider({ children }) {
       ) {
         return;
       }
-      await api.post("/auth/logout");
       await clearCatalog();
     } catch (err) {
       showToast(extractErrorMessage(err), "error");
       return;
     }
+    localStorage.removeItem("retail_access_token");
     if ("caches" in window) {
       caches.delete("api-variants");
     }

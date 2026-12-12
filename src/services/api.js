@@ -21,8 +21,12 @@ function shouldRetryGet(error) {
   );
 }
 
-// Attach the JWT to every request, once we have one stored (Phase 19)
 api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("retail_access_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
   const csrf = document.cookie
     .split("; ")
     .find((entry) => entry.startsWith("csrf_token="))
@@ -61,6 +65,7 @@ api.interceptors.response.use(
         caches.delete("api-variants");
       }
       localStorage.removeItem("retail_user");
+      localStorage.removeItem("retail_access_token");
       if (currentPath !== "/login" && !isPublicPage) {
         window.location.href = "/login";
       }
