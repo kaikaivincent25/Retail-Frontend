@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import "./Landing.css";
 
 const benefits = [
   { number: "01", title: "Sell with confidence", text: "A fast, focused till for cash and M-Pesa sales, customer details, and receipts.", accent: "teal" },
