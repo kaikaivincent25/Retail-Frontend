@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { listUsers, createUser, updateUser } from "../../services/usersApi";
+import { listAllUsers, createUser, updateUser } from "../../services/usersApi";
 import { extractErrorMessage } from "../../services/errorHandling";
 import "./Staff.css";
 
@@ -24,7 +24,7 @@ function Staff() {
 
   async function refresh() {
     try {
-      setStaff(await listUsers());
+      setStaff(await listAllUsers());
     } catch (err) {
       setError(extractErrorMessage(err));
     }

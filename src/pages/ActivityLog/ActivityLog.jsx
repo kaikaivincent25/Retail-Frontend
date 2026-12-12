@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { listActivity } from "../../services/auditApi";
 import { extractErrorMessage } from "../../services/errorHandling";
-import { listUsers } from "../../services/usersApi";
+import { listAllUsers } from "../../services/usersApi";
 import "./ActivityLog.css";
 
 const ACTION_LABELS = {
@@ -18,7 +18,7 @@ const ACTION_LABELS = {
 };
 
 function ActivityLog() {
-  const [entries, setEntries] = useState([]);
+  const [page, setPage] = useState({ items: [], has_more: false, total: 0 });
   const [staff, setStaff] = useState([]);
   const [highRiskOnly, setHighRiskOnly] = useState(false);
   const [userId, setUserId] = useState("");
@@ -27,17 +27,17 @@ function ActivityLog() {
   const PAGE_SIZE = 50;
 
   useEffect(() => {
-    listUsers().then(setStaff).catch(() => setStaff([]));
+    listAllUsers().then(setStaff).catch(() => setStaff([]));
   }, []);
 
   useEffect(() => {
     listActivity({ highRiskOnly, userId: userId || undefined, skip, limit: PAGE_SIZE })
       .then((result) => {
-        setEntries(result);
+        setPage(result);
         setError("");
       })
       .catch((requestError) => {
-        setEntries([]);
+        setPage({ items: [], has_more: false, total: 0 });
         setError(extractErrorMessage(requestError));
       });
   }, [highRiskOnly, userId, skip]);
@@ -95,7 +95,7 @@ function ActivityLog() {
           <span className="list-order">Newest first</span>
         </div>
 
-        {entries.map((entry) => (
+        {page.items.map((entry) => (
           <article className={`activity-row ${entry.is_high_risk ? "high-risk" : ""}`} key={entry.id}>
             <div className="activity-marker" aria-hidden="true">
               {entry.is_high_risk && <span className="risk-dot">!</span>}
@@ -119,7 +119,7 @@ function ActivityLog() {
             </div>
           </article>
         ))}
-        {!error && entries.length === 0 && (
+        {!error && page.items.length === 0 && (
           <div className="empty-hint">
             <span className="empty-mark" aria-hidden="true">—</span>
             <p>{highRiskOnly ? "No high-risk actions recorded." : "No activity recorded yet."}</p>
@@ -132,7 +132,7 @@ function ActivityLog() {
         <button disabled={skip === 0} onClick={() => setSkip(Math.max(0, skip - PAGE_SIZE))}>
           ← Newer
         </button>
-        <button disabled={entries.length < PAGE_SIZE} onClick={() => setSkip(skip + PAGE_SIZE)}>
+        <button disabled={!page.has_more} onClick={() => setSkip(skip + PAGE_SIZE)}>
           Older →
         </button>
       </div>

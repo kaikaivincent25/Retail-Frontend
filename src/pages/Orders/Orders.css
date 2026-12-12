@@ -82,5 +82,8 @@
 .order-customer-reminder { display: grid; gap: .15rem; margin: -.25rem 0 .75rem; padding: .6rem .7rem; background: #fff7e8; border-left: 3px solid #dfa13d; border-radius: 0 7px 7px 0; }
 .order-customer-reminder strong { color: #76501d; font-size: .72rem; }
 .order-customer-reminder span { color: #8c744d; font-size: .65rem; }
+.orders-page .pagination { display: flex; align-items: center; justify-content: center; gap: .75rem; margin: 1rem 0; color: var(--orders-muted); font-size: .75rem; }
+.orders-page .pagination button { padding: .5rem .75rem; border: 1px solid var(--orders-line); border-radius: 7px; background: #fff; color: var(--orders-blue); font: inherit; font-weight: 700; cursor: pointer; }
+.orders-page .pagination button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 650px) { .orders-filters { grid-template-columns: 1fr; }.order-badges { justify-content: flex-start; } }
 @media (max-width: 560px) { .orders-reminder-banner { align-items: flex-start; flex-direction: column; } }

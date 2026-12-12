@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { listUsers } from "../../services/usersApi";
+import { listAllUsers } from "../../services/usersApi";
 import {
   listSales, getSale,
 } from "../../services/salesHistoryApi";
@@ -27,6 +27,8 @@ function SalesHistory() {
   const { user } = useAuth();
   const { showToast } = useToast();
   const [sales, setSales] = useState([]);
+  const [pagination, setPagination] = useState({ has_more: false, total: 0 });
+  const [skip, setSkip] = useState(0);
   const [staff, setStaff] = useState([]);
   const [receiptProfile, setReceiptProfile] = useState(null);
   const [cashierName, setCashierName] = useState("");
@@ -50,7 +52,7 @@ function SalesHistory() {
 
   useEffect(() => {
     if (user?.role === "cashier") return;
-    listUsers().then(setStaff).catch(() => setStaff([])); // manager may not have /users access; fail quietly
+    listAllUsers().then(setStaff).catch(() => setStaff([])); // manager may not have /users access; fail quietly
   }, [user?.role]);
 
   const refresh = useCallback(() => {
@@ -58,8 +60,12 @@ function SalesHistory() {
       cashierId: cashierId || undefined,
       startDate: startDate || undefined,
       endDate: endDate || undefined,
-    }).then(setSales);
-  }, [cashierId, startDate, endDate]);
+      skip,
+    }).then((result) => {
+      setSales(result.items);
+      setPagination(result);
+    });
+  }, [cashierId, startDate, endDate, skip]);
 
   useEffect(() => {
     refresh();
@@ -132,7 +138,7 @@ function SalesHistory() {
 
       <div className="history-filters">
         {user?.role !== "cashier" && (
-          <select value={cashierId} onChange={(e) => setCashierId(e.target.value)}>
+          <select value={cashierId} onChange={(e) => { setCashierId(e.target.value); setSkip(0); }}>
             <option value="">All cashiers</option>
             {staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}
           </select>
@@ -140,15 +146,15 @@ function SalesHistory() {
 
         <label>
           From
-          <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+          <input type="date" value={startDate} onChange={(e) => { setStartDate(e.target.value); setSkip(0); }} />
         </label>
         <label>
           To
-          <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <input type="date" value={endDate} onChange={(e) => { setEndDate(e.target.value); setSkip(0); }} />
         </label>
 
         {(cashierId || startDate || endDate) && (
-          <button className="clear-filters" onClick={() => { setCashierId(""); setStartDate(""); setEndDate(""); }}>
+          <button className="clear-filters" onClick={() => { setCashierId(""); setStartDate(""); setEndDate(""); setSkip(0); }}>
             Clear filters
           </button>
         )}
@@ -181,6 +187,16 @@ function SalesHistory() {
           )}
         </tbody>
       </table>
+
+      <div className="pagination">
+        <button type="button" disabled={skip === 0} onClick={() => setSkip(Math.max(0, skip - 50))}>
+          ← Newer
+        </button>
+        <span>{pagination.total === 0 ? 0 : skip + 1}–{skip + sales.length} of {pagination.total} sales</span>
+        <button type="button" disabled={!pagination.has_more} onClick={() => setSkip(skip + 50)}>
+          Older →
+        </button>
+      </div>
 
       {selectedSale && (
         <>

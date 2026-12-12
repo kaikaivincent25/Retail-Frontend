@@ -19,6 +19,8 @@ function formatDate(value) {
 function Expenses() {
   const { user } = useAuth();
   const [expenses, setExpenses] = useState([]);
+  const [pagination, setPagination] = useState({ skip: 0, limit: 50, total: 0, has_more: false });
+  const [skip, setSkip] = useState(0);
   const [hasOpenSession, setHasOpenSession] = useState(false);
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [description, setDescription] = useState("");
@@ -29,14 +31,19 @@ function Expenses() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const refreshExpenses = useCallback(() => listExpenses().then(setExpenses), []);
+  const refreshExpenses = useCallback(async (nextSkip = skip) => {
+    const page = await listExpenses({ skip: nextSkip });
+    setExpenses(page.items);
+    setPagination(page);
+  }, [skip]);
 
   useEffect(() => {
     let current = true;
     Promise.all([listExpenses(), getCurrentSession()])
-      .then(([expenseRows, session]) => {
+      .then(([expensePage, session]) => {
         if (!current) return;
-        setExpenses(expenseRows);
+        setExpenses(expensePage.items);
+        setPagination(expensePage);
         setHasOpenSession(Boolean(session));
       })
       .catch((requestError) => {
@@ -61,13 +68,14 @@ function Expenses() {
     setSuccess("");
     setSaving(true);
     try {
-      const createdExpense = await createExpense({
+      await createExpense({
         category,
         description: description.trim() || null,
         amount: Number(amount),
         funding_source: fundingSource,
       });
-      setExpenses((current) => [createdExpense, ...current]);
+      setSkip(0);
+      await refreshExpenses(0);
       setAmount("");
       setDescription("");
       setSuccess("Expense recorded against the current till session.");
@@ -106,12 +114,12 @@ function Expenses() {
       <section className="expenses-summary" aria-label="Expense summary">
         <div className="expenses-summary-icon" aria-hidden="true">−</div>
         <div>
-          <span>{isManager ? "Shop expenses shown" : "Your recorded expenses"}</span>
+          <span>{isManager ? "Shop expenses on this page" : "Your expenses on this page"}</span>
           <strong>{formatCurrency(expenseTotal)}</strong>
           <small>
             {isManager
-              ? `${expenses.length} expense${expenses.length === 1 ? "" : "s"} across your shop`
-              : `${expenses.length} expense${expenses.length === 1 ? "" : "s"} in this list`}
+              ? `${pagination.total} expense${pagination.total === 1 ? "" : "s"} across your shop`
+              : `${pagination.total} expense${pagination.total === 1 ? "" : "s"} in this list`}
           </small>
         </div>
         <div className={`expenses-session-status${hasOpenSession ? " is-open" : ""}`}>
@@ -186,9 +194,9 @@ function Expenses() {
           <div className="expenses-list-heading">
             <div>
               <h2>{isManager ? "Shop expenses" : "Your expenses"}</h2>
-              <p>{isManager ? "Recent spending logged by your team." : "Recent spending logged during your shifts."}</p>
+              <p>{isManager ? "Recent spending logged by your team." : "Recent spending logged during your shifts."} Current page total: {formatCurrency(expenseTotal)}</p>
             </div>
-            <span className="expenses-count">{expenses.length}</span>
+            <span className="expenses-count">{pagination.total}</span>
           </div>
 
           {loading ? (
@@ -228,6 +236,33 @@ function Expenses() {
             </div>
           )}
         </section>
+      </div>
+      <div className="pagination">
+        <button
+          type="button"
+          disabled={skip === 0}
+          onClick={() => {
+            const nextSkip = Math.max(0, skip - pagination.limit);
+            setSkip(nextSkip);
+            refreshExpenses(nextSkip).catch((requestError) => setError(extractErrorMessage(requestError)));
+          }}
+        >
+          ← Newer
+        </button>
+        <span>
+          {pagination.total === 0 ? 0 : skip + 1}–{skip + expenses.length} of {pagination.total}
+        </span>
+        <button
+          type="button"
+          disabled={!pagination.has_more}
+          onClick={() => {
+            const nextSkip = skip + pagination.limit;
+            setSkip(nextSkip);
+            refreshExpenses(nextSkip).catch((requestError) => setError(extractErrorMessage(requestError)));
+          }}
+        >
+          Older →
+        </button>
       </div>
       <button className="expenses-refresh" type="button" onClick={handleRefresh}>
         Refresh expenses

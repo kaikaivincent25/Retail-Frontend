@@ -6,7 +6,7 @@ import {
   recordCashDeposit,
   reconcileSession,
 } from "../../services/cashSessionApi";
-import { listUsers } from "../../services/usersApi";
+import { listAllUsers } from "../../services/usersApi";
 import { formatCurrency } from "../../utils/money";
 import { useAuth } from "../../context/AuthContext";
 import "./CashSessions.css";
@@ -38,7 +38,7 @@ function CashSessions() {
 
   useEffect(() => {
     if (user?.role === "cashier") return;
-    listUsers().then(setStaff).catch(() => setStaff([]));
+    listAllUsers().then(setStaff).catch(() => setStaff([]));
   }, [user?.role]);
 
   const loadCashData = useCallback(async () => {

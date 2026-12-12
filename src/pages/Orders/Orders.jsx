@@ -44,7 +44,9 @@ function formatDate(value) {
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
+  const [pagination, setPagination] = useState({ skip: 0, limit: 50, total: 0, has_more: false });
   const [reminderOrders, setReminderOrders] = useState([]);
+  const [reminderTotal, setReminderTotal] = useState(0);
   const [error, setError] = useState("");
   const [reminderError, setReminderError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -52,10 +54,12 @@ export default function Orders() {
   const [statusFilter, setStatusFilter] = useState("");
   const [paymentFilter, setPaymentFilter] = useState("");
   const [search, setSearch] = useState("");
+  const [skip, setSkip] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
   const [reminderRefreshKey, setReminderRefreshKey] = useState(0);
   const [expandedOrder, setExpandedOrder] = useState(null);
   const [histories, setHistories] = useState({});
+  const [historyLoading, setHistoryLoading] = useState({});
   const [historyErrors, setHistoryErrors] = useState({});
 
   useEffect(() => {
@@ -65,10 +69,12 @@ export default function Orders() {
       status: statusFilter,
       paymentStatus: paymentFilter,
       search,
+      skip,
     })
       .then((result) => {
         if (active) {
-          setOrders(result);
+          setOrders(result.items);
+          setPagination(result);
           setError("");
         }
       })
@@ -81,14 +87,15 @@ export default function Orders() {
     return () => {
       active = false;
     };
-  }, [statusFilter, paymentFilter, search, refreshKey]);
+  }, [statusFilter, paymentFilter, search, skip, refreshKey]);
 
   useEffect(() => {
     let active = true;
-    listCustomerOrders({ remindersOnly: true })
+    listCustomerOrders({ remindersOnly: true, limit: 100 })
       .then((result) => {
         if (active) {
-          setReminderOrders(result);
+          setReminderOrders(result.items);
+          setReminderTotal(result.total);
           setReminderError("");
         }
       })
@@ -142,6 +149,34 @@ export default function Orders() {
     }
   }
 
+  async function loadMoreHistory(order) {
+    const currentPage = histories[order.id];
+    if (!currentPage || !currentPage.has_more || historyLoading[order.id]) return;
+
+    setHistoryLoading((current) => ({ ...current, [order.id]: true }));
+    setHistoryErrors((current) => ({ ...current, [order.id]: "" }));
+    try {
+      const nextPage = await getCustomerOrderHistory(order.id, {
+        skip: currentPage.skip + currentPage.limit,
+        limit: currentPage.limit,
+      });
+      setHistories((current) => ({
+        ...current,
+        [order.id]: {
+          ...nextPage,
+          items: [...current[order.id].items, ...nextPage.items],
+        },
+      }));
+    } catch (err) {
+      setHistoryErrors((current) => ({
+        ...current,
+        [order.id]: extractErrorMessage(err),
+      }));
+    } finally {
+      setHistoryLoading((current) => ({ ...current, [order.id]: false }));
+    }
+  }
+
   async function recordPayment(order) {
     let updated;
     setSavingOrder(order.id);
@@ -179,8 +214,8 @@ export default function Orders() {
 
     setHistoryErrors((current) => ({ ...current, [order.id]: "" }));
     try {
-      const events = await getCustomerOrderHistory(order.id);
-      setHistories((current) => ({ ...current, [order.id]: events }));
+      const page = await getCustomerOrderHistory(order.id);
+      setHistories((current) => ({ ...current, [order.id]: page }));
     } catch (err) {
       setHistoryErrors((current) => ({
         ...current,
@@ -201,6 +236,7 @@ export default function Orders() {
     setSearch(order.order_number);
     setStatusFilter("");
     setPaymentFilter("");
+    setSkip(0);
   }
 
   return (
@@ -226,7 +262,7 @@ export default function Orders() {
       <section className="orders-summary" aria-label="Order summary">
         <div><span className="summary-icon summary-icon-blue" aria-hidden="true">↗</span><div><strong>{activeCount}</strong><span>Open orders shown</span></div></div>
         <div><span className="summary-icon summary-icon-orange" aria-hidden="true">₿</span><div><strong>{awaitingPaymentCount}</strong><span>Awaiting payment</span></div></div>
-        <div><span className="summary-icon summary-icon-green" aria-hidden="true">✓</span><div><strong>{orders.length}</strong><span>Orders shown</span></div></div>
+        <div><span className="summary-icon summary-icon-green" aria-hidden="true">✓</span><div><strong>{pagination.total}</strong><span>Matching orders</span></div></div>
       </section>
 
       {reminderError && <p className="orders-error" role="alert">Could not load customer reminders: {reminderError}</p>}
@@ -234,9 +270,9 @@ export default function Orders() {
         <section className="orders-reminder-banner" role="status">
           <div>
             <strong>
-              {reminderOrders.length === 1
+              {reminderTotal === 1
                 ? "A customer is waiting for an order update"
-                : `${reminderOrders.length} customers are waiting for an order update`}
+                : `${reminderTotal} customers are waiting for an order update`}
             </strong>
             <p>Shared with shop staff who have access to customer orders.</p>
           </div>
@@ -256,13 +292,13 @@ export default function Orders() {
           <input
             type="search"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => { setSearch(event.target.value); setSkip(0); }}
             placeholder="Order number, customer, or phone"
           />
         </label>
         <label>
           Fulfilment stage
-          <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
+          <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setSkip(0); }}>
             <option value="">All stages</option>
             {Object.entries(STATUS_LABELS).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
@@ -271,7 +307,7 @@ export default function Orders() {
         </label>
         <label>
           Payment
-          <select value={paymentFilter} onChange={(event) => setPaymentFilter(event.target.value)}>
+          <select value={paymentFilter} onChange={(event) => { setPaymentFilter(event.target.value); setSkip(0); }}>
             <option value="">All payment states</option>
             {Object.entries(PAYMENT_LABELS).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
@@ -384,7 +420,7 @@ export default function Orders() {
                 <div className="order-history">
                   {historyErrors[order.id] && <p className="orders-error">{historyErrors[order.id]}</p>}
                   {!histories[order.id] && !historyErrors[order.id] && <p>Loading order history…</p>}
-                  {histories[order.id]?.map((event) => (
+                  {histories[order.id]?.items.map((event) => (
                     <div className="order-history-event" key={event.id}>
                       <strong>{EVENT_LABELS[event.event_type] || event.event_type}</strong>
                       <span>{event.actor_name || "Customer / system"} · {formatDate(event.created_at)}</span>
@@ -392,6 +428,16 @@ export default function Orders() {
                       {event.details && <p>{event.details}</p>}
                     </div>
                   ))}
+                  {histories[order.id]?.has_more && (
+                    <button
+                      type="button"
+                      className="order-history-toggle"
+                      disabled={historyLoading[order.id]}
+                      onClick={() => loadMoreHistory(order)}
+                    >
+                      {historyLoading[order.id] ? "Loading…" : "Load more events"}
+                    </button>
+                  )}
                 </div>
               )}
             </article>
@@ -405,6 +451,25 @@ export default function Orders() {
           </div>
         )}
       </section>
+      <div className="pagination">
+        <button
+          type="button"
+          disabled={skip === 0 || loading}
+          onClick={() => setSkip(Math.max(0, skip - pagination.limit))}
+        >
+          ← Newer
+        </button>
+        <span>
+          {pagination.total === 0 ? 0 : skip + 1}–{skip + orders.length} of {pagination.total}
+        </span>
+        <button
+          type="button"
+          disabled={!pagination.has_more || loading}
+          onClick={() => setSkip(skip + pagination.limit)}
+        >
+          Older →
+        </button>
+      </div>
     </div>
   );
 }

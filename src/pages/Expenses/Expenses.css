@@ -369,6 +369,32 @@
   cursor: pointer;
 }
 
+.expenses-page .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--expense-muted);
+  font-size: 11px;
+}
+
+.expenses-page .pagination button {
+  padding: 7px 11px;
+  border: 1px solid var(--expense-border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--expense-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.expenses-page .pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
   .expenses-content {
     grid-template-columns: 1fr;
