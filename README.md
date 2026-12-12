@@ -48,3 +48,25 @@ To inspect the local database in Chrome, open the app from `npm run dev`, then
 open DevTools > Application > IndexedDB > `dukaos`. The `variants` store is
 populated after the Sales page loads while online. The `outbox` store holds
 cash sales until sync succeeds. Reloading the page preserves IndexedDB data.
+
+## Test commands
+
+Frontend unit and component tests use Vitest:
+
+```bash
+npm test
+npm run test:frontend
+```
+
+Critical browser flows use Playwright. The suite uses disposable fixture
+identities and intercepts the backend, including M-Pesa responses, so it never
+uses real credentials or provider traffic:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+npm run test:e2e:headed
+```
+
+Playwright starts the Vite server automatically. Set `CI=1` in CI so the test
+server is not reused from another process.

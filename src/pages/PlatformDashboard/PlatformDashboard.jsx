@@ -34,10 +34,6 @@ function PlatformDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!sessionStorage.getItem("platform_token")) {
-      navigate("/platform/login", { replace: true });
-      return;
-    }
     Promise.all([
       platformApi.get("/platform/overview"),
       platformApi.get("/platform/shops"),
@@ -50,7 +46,6 @@ function PlatformDashboard() {
       })
       .catch((err) => {
         if (err.response?.status === 401) {
-          sessionStorage.removeItem("platform_token");
           navigate("/platform/login", { replace: true });
         } else {
           setError(err.response?.data?.detail || "Could not load platform data.");
@@ -165,7 +160,7 @@ function PlatformDashboard() {
   }
 
   function signOut() {
-    sessionStorage.removeItem("platform_token");
+    platformApi.post("/platform/auth/logout").catch(() => {});
     navigate("/platform/login", { replace: true });
   }
 

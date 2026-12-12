@@ -1,23 +1,31 @@
 import api from "./api";
 import { refreshCatalog, searchVariants } from "../db";
+import { fetchAllCatalogPages } from "./catalogPagination";
 
 export const getCurrentSession = () => api.get("/cash-sessions/current").then((r) => r.data);
 export const openSession = () =>
   api.post("/cash-sessions/open", {}).then((r) => r.data);
 export const getPopularProducts = () => api.get("/products/popular").then((r) => r.data);
 export async function refreshCatalogFromServer() {
-  const { data } = await api.get("/variants?limit=500");
-  await refreshCatalog(data);
+  const data = await fetchAllCatalogPages(async ({ limit, offset }) => {
+    const response = await api.get(`/variants?limit=${limit}&offset=${offset}`);
+    return response.data;
+  });
+  // fetchAllCatalogPages resolves only after the terminal page arrives.
+  await refreshCatalog(data, { complete: true });
+  return data;
 }
 
 export async function browseVariants(q = "") {
   try {
-    const { data } = await api.get(`/variants?limit=500${q ? `&q=${encodeURIComponent(q)}` : ""}`);
-    if (!q) await refreshCatalog(data);
+    if (!q) return refreshCatalogFromServer();
+    const { data } = await api.get(`/variants?limit=500&q=${encodeURIComponent(q)}`);
     return data;
   } catch (error) {
+    // Keep POS search and barcode lookup available offline. An empty search
+    // returns the cached catalog without changing its completeness marker.
     const cached = await searchVariants(q);
-    if (cached.length > 0) return cached;
+    if (cached.length > 0 || !q) return cached;
     throw error;
   }
 }

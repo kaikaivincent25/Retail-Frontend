@@ -5,6 +5,7 @@ const MAX_GET_RETRIES = 2;
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: true,
 });
 
 function shouldRetryGet(error) {
@@ -22,9 +23,12 @@ function shouldRetryGet(error) {
 
 // Attach the JWT to every request, once we have one stored (Phase 19)
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  const csrf = document.cookie
+    .split("; ")
+    .find((entry) => entry.startsWith("csrf_token="))
+    ?.split("=")[1];
+  if (csrf) {
+    config.headers["X-CSRF-Token"] = decodeURIComponent(csrf);
   }
   return config;
 });
@@ -56,7 +60,7 @@ api.interceptors.response.use(
       if ("caches" in window) {
         caches.delete("api-variants");
       }
-      localStorage.removeItem("token");
+      localStorage.removeItem("retail_user");
       if (currentPath !== "/login" && !isPublicPage) {
         window.location.href = "/login";
       }

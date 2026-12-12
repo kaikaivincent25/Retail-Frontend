@@ -1,35 +1,36 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Layout from "./components/Layout/Layout";
-import Landing from "./pages/Landing/Landing";
-import Login from "./pages/Login/Login";
-import Signup from "./pages/Signup/Signup";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import Sales from "./pages/Sales/Sales";
-import Products from "./pages/Products/Products";
-import Inventory from "./pages/Inventory/Inventory";
-import Staff from "./pages/Staff/Staff";
-import Customers from "./pages/Customers/Customers";
-import SalesHistory from "./pages/SalesHistory/SalesHistory";
-import CashSessions from "./pages/CashSessions/CashSessions";
-import ActivityLog from "./pages/ActivityLog/ActivityLog";
-import Reports from "./pages/Reports/Reports"; 
-import Accounting from "./pages/Accounting/Accounting"; 
 import {ToastProvider} from "./context/ToastContext";
-import Profile from "./pages/Profile/Profile";
-import CashierDashboard from "./pages/Dashboard/CashierDashboard";
-import Expenses from "./pages/Expenses/Expenses";
-import Billing from "./pages/Billing/Billing";
-import PlatformLogin from "./pages/PlatformLogin/PlatformLogin";
-import PlatformDashboard from "./pages/PlatformDashboard/PlatformDashboard";
-import SyncIssues from "./pages/SyncIssues";
 import "./App.css";
-import "./pages/Landing/Landing.css";
 import DevelopmentNotice from "./components/DevelopmentNotice/DevelopmentNotice";
-import PublicShop from "./pages/PublicShop/PublicShop";
-import OrderTracking from "./pages/OrderTracking/OrderTracking";
-import Orders from "./pages/Orders/Orders";
 import ErrorBoundary from "./components/ErrorBoundary";
+
+const Landing = lazy(() => import("./pages/Landing/Landing"));
+const Login = lazy(() => import("./pages/Login/Login"));
+const Signup = lazy(() => import("./pages/Signup/Signup"));
+const PublicShop = lazy(() => import("./pages/PublicShop/PublicShop"));
+const OrderTracking = lazy(() => import("./pages/OrderTracking/OrderTracking"));
+const Orders = lazy(() => import("./pages/Orders/Orders"));
+const PlatformLogin = lazy(() => import("./pages/PlatformLogin/PlatformLogin"));
+const PlatformDashboard = lazy(() => import("./pages/PlatformDashboard/PlatformDashboard"));
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
+const CashierDashboard = lazy(() => import("./pages/Dashboard/CashierDashboard"));
+const Sales = lazy(() => import("./pages/Sales/Sales"));
+const Expenses = lazy(() => import("./pages/Expenses/Expenses"));
+const Products = lazy(() => import("./pages/Products/Products"));
+const Inventory = lazy(() => import("./pages/Inventory/Inventory"));
+const Staff = lazy(() => import("./pages/Staff/Staff"));
+const Customers = lazy(() => import("./pages/Customers/Customers"));
+const SalesHistory = lazy(() => import("./pages/SalesHistory/SalesHistory"));
+const CashSessions = lazy(() => import("./pages/CashSessions/CashSessions"));
+const Reports = lazy(() => import("./pages/Reports/Reports"));
+const Accounting = lazy(() => import("./pages/Accounting/Accounting"));
+const ActivityLog = lazy(() => import("./pages/ActivityLog/ActivityLog"));
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const Billing = lazy(() => import("./pages/Billing/Billing"));
+const SyncIssues = lazy(() => import("./pages/SyncIssues"));
 
 function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
@@ -55,6 +56,15 @@ function ProtectedRoute({ children, allowedRoles }) {
 function RoleDashboard() {
   const { user } = useAuth();
   return user?.role === "cashier" ? <CashierDashboard /> : <Dashboard />;
+}
+
+function RouteLoading() {
+  return (
+    <main className="route-loading" aria-live="polite" aria-busy="true">
+      <div className="route-loading-spinner" aria-hidden="true" />
+      <p>Loading your workspace…</p>
+    </main>
+  );
 }
 
 function AppRoutes() {
@@ -214,7 +224,9 @@ function App() {
         <BrowserRouter>
           <RouteErrorBoundary>
             <DevelopmentNotice>
-              <AppRoutes />
+              <Suspense fallback={<RouteLoading />}>
+                <AppRoutes />
+              </Suspense>
             </DevelopmentNotice>
           </RouteErrorBoundary>
         </BrowserRouter>

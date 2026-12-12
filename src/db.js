@@ -25,21 +25,40 @@ db.version(3).stores({
   settings: 'key'
 })
 
+db.version(4).stores({
+  variants: 'id, name, sku, barcode',
+  outbox: 'id, status, createdAt',
+  settings: 'key'
+})
+
 // --- Catalog ---
-export async function refreshCatalog(items) {
+// Require callers to explicitly mark a dataset complete before it can replace
+// the current catalog. A single search/page response must not clear a complete
+// offline catalog.
+export async function refreshCatalog(items, { complete = false } = {}) {
   const records = items.map((item) => ({
     ...item,
     id: item.variant_id,
     name: item.variant_name,
   }))
-  await db.transaction('rw', db.variants, async () => {
-    await db.variants.clear()
+  await db.transaction('rw', db.variants, db.settings, async () => {
+    const currentStatus = await db.settings.get('catalog-status')
+    const nextComplete = complete || currentStatus?.complete === true
+    if (complete) await db.variants.clear()
     await db.variants.bulkPut(records)
+    await db.settings.put({
+      key: 'catalog-status',
+      complete: nextComplete,
+      updatedAt: Date.now(),
+    })
   })
 }
 
-export function clearCatalog() {
-  return db.variants.clear()
+export async function clearCatalog() {
+  await db.transaction('rw', db.variants, db.settings, async () => {
+    await db.variants.clear()
+    await db.settings.put({ key: 'catalog-status', complete: false, updatedAt: Date.now() })
+  })
 }
 
 export async function clearShopData() {
@@ -54,8 +73,13 @@ export function searchVariants(term) {
   const t = term.trim().toLowerCase()
   if (!t) return db.variants.toArray()
   return db.variants.filter(v =>
-    `${v.product_name} ${v.variant_name}`.toLowerCase().includes(t)
+    `${v.product_name} ${v.variant_name} ${v.sku || ''} ${v.barcode || ''}`.toLowerCase().includes(t)
   ).toArray()
+}
+
+export async function getCatalogStatus() {
+  const status = await db.settings.get('catalog-status')
+  return { complete: status?.complete === true, updatedAt: status?.updatedAt || null }
 }
 
 export async function getCachedSession() {

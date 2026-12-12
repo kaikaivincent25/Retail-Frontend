@@ -4,7 +4,7 @@ import {
   startMpesaPayment, getSale, startManualMpesaPayment, confirmManualPayment,
   cancelManualPayment,
 } from "../../services/salesApi";
-import { cacheSession, getCachedSession, queueSale, unsyncedCount } from "../../db";
+import { cacheSession, getCachedSession, getCatalogStatus, queueSale, unsyncedCount } from "../../db";
 import { syncOutbox } from "../../sync";
 import { getMe, getPaymentDestinations, getReceiptProfile } from "../../services/profileApi";
 import { closeSession } from "../../services/cashSessionApi";
@@ -19,6 +19,7 @@ import {
   getSalesPeriod,
   sortRecommendedItems,
 } from "../../utils/salesRecommendations";
+import { getCheckoutState } from "./checkoutState";
 import "./Sales.css";
 
 const DENOMINATIONS = [100, 200, 500, 1000];
@@ -38,6 +39,7 @@ function Sales() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [allItems, setAllItems] = useState([]);
+  const [catalogStatus, setCatalogStatus] = useState({ complete: false });
   const [cart, setCart] = useState([]); // [{ variant, quantity }]
   const [amountReceived, setAmountReceived] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
@@ -208,8 +210,14 @@ function Sales() {
   }, [session, showToast]);
 
   useEffect(() => {
+    getCatalogStatus().then(setCatalogStatus).catch(() => {});
     browseVariants()
-      .then(setAllItems)
+      .then(async (items) => {
+        setAllItems(items);
+        // The response may be from the server or IndexedDB; use the persisted
+        // marker instead of assuming every response is a full catalog.
+        setCatalogStatus(await getCatalogStatus());
+      })
       .catch((err) => showToast(extractErrorMessage(err), "error"));
   }, [showToast]);
 
@@ -469,6 +477,18 @@ function Sales() {
     ? catalogueItems
     : catalogueItems.filter((item) => item.category === selectedCategory);
   const itemCount = cart.reduce((count, line) => count + line.quantity, 0);
+  const checkoutState = getCheckoutState({
+    cartLength: cart.length,
+    submitting,
+    pendingManualPayment: manualSale?.status === "pending",
+    paymentMethod,
+    received,
+    total,
+    mpesaPhone,
+    selectedCustomer,
+    isManualPayment,
+    selectedDestination,
+  });
 
   async function handleQuickCreateCustomer(e) {
     if (e) e.preventDefault();
@@ -812,7 +832,7 @@ function Sales() {
               : salesPeriod === "evening"
                 ? `Evening staples first · from ${formatMinute(salesSchedule.evening_start_minute)}`
                 : `Balanced product selection · ${formatMinute(salesSchedule.breakfast_end_minute)}–${formatMinute(salesSchedule.evening_start_minute)}`
-            : "Tap or click a product to add it to the customer's order. Use Tab and Enter with a keyboard."}
+            : `Tap or click a product to add it to the customer's order. Use Tab and Enter with a keyboard.${catalogStatus.complete ? " Offline catalog is complete." : " Offline catalog is partial until a full sync finishes."}`}
         </div>
         <div className="quick-sell-grid">
           {visibleItems.map((item) => (
@@ -1233,15 +1253,7 @@ function Sales() {
             ref={completeSaleButtonRef}
             aria-keyshortcuts="F9 Enter"
             className="complete-sale-button"
-            disabled={
-              cart.length === 0 ||
-              submitting ||
-              manualSale?.status === "pending" ||
-              (paymentMethod === "cash" && received < total) ||
-              (paymentMethod === "mpesa" && (!mpesaPhone.trim() || toCents(total) % 100 !== 0)) ||
-              (paymentMethod === "credit" && !selectedCustomer) ||
-              (isManualPayment && !selectedDestination)
-            }
+            disabled={checkoutState.disabled}
             onClick={handleCompleteSale}
           >
             {submitting
