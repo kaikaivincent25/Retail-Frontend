@@ -7,30 +7,81 @@ import "./App.css";
 import DevelopmentNotice from "./components/DevelopmentNotice/DevelopmentNotice";
 import ErrorBoundary from "./components/ErrorBoundary";
 
-const Landing = lazy(() => import("./pages/Landing/Landing"));
-const Login = lazy(() => import("./pages/Login/Login"));
-const Signup = lazy(() => import("./pages/Signup/Signup"));
-const PublicShop = lazy(() => import("./pages/PublicShop/PublicShop"));
-const OrderTracking = lazy(() => import("./pages/OrderTracking/OrderTracking"));
-const Orders = lazy(() => import("./pages/Orders/Orders"));
-const PlatformLogin = lazy(() => import("./pages/PlatformLogin/PlatformLogin"));
-const PlatformDashboard = lazy(() => import("./pages/PlatformDashboard/PlatformDashboard"));
-const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
-const CashierDashboard = lazy(() => import("./pages/Dashboard/CashierDashboard"));
-const Sales = lazy(() => import("./pages/Sales/Sales"));
-const Expenses = lazy(() => import("./pages/Expenses/Expenses"));
-const Products = lazy(() => import("./pages/Products/Products"));
-const Inventory = lazy(() => import("./pages/Inventory/Inventory"));
-const Staff = lazy(() => import("./pages/Staff/Staff"));
-const Customers = lazy(() => import("./pages/Customers/Customers"));
-const SalesHistory = lazy(() => import("./pages/SalesHistory/SalesHistory"));
-const CashSessions = lazy(() => import("./pages/CashSessions/CashSessions"));
-const Reports = lazy(() => import("./pages/Reports/Reports"));
-const Accounting = lazy(() => import("./pages/Accounting/Accounting"));
-const ActivityLog = lazy(() => import("./pages/ActivityLog/ActivityLog"));
-const Profile = lazy(() => import("./pages/Profile/Profile"));
-const Billing = lazy(() => import("./pages/Billing/Billing"));
-const SyncIssues = lazy(() => import("./pages/SyncIssues"));
+const LAZY_RELOAD_KEY = "retail-lazy-reload";
+
+function isChunkLoadError(error) {
+  const message = String(error?.message || error || "");
+  return (
+    error?.name === "ChunkLoadError" ||
+    message.includes("Failed to fetch dynamically imported module") ||
+    message.includes("Importing a module script failed")
+  );
+}
+
+function hasReloadedForChunkError() {
+  try {
+    return sessionStorage.getItem(LAZY_RELOAD_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function markChunkReload() {
+  try {
+    sessionStorage.setItem(LAZY_RELOAD_KEY, "true");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function lazyWithRetry(importPage) {
+  return lazy(async () => {
+    try {
+      const page = await importPage();
+      try {
+        sessionStorage.removeItem(LAZY_RELOAD_KEY);
+      } catch {
+        // Browser storage may be unavailable; the page can still render.
+      }
+      return page;
+    } catch (error) {
+      if (isChunkLoadError(error) && !hasReloadedForChunkError()) {
+        if (markChunkReload()) {
+          window.location.reload();
+          return new Promise(() => {});
+        }
+      }
+
+      throw error;
+    }
+  });
+}
+
+const Landing = lazyWithRetry(() => import("./pages/Landing/Landing"));
+const Login = lazyWithRetry(() => import("./pages/Login/Login"));
+const Signup = lazyWithRetry(() => import("./pages/Signup/Signup"));
+const PublicShop = lazyWithRetry(() => import("./pages/PublicShop/PublicShop"));
+const OrderTracking = lazyWithRetry(() => import("./pages/OrderTracking/OrderTracking"));
+const Orders = lazyWithRetry(() => import("./pages/Orders/Orders"));
+const PlatformLogin = lazyWithRetry(() => import("./pages/PlatformLogin/PlatformLogin"));
+const PlatformDashboard = lazyWithRetry(() => import("./pages/PlatformDashboard/PlatformDashboard"));
+const Dashboard = lazyWithRetry(() => import("./pages/Dashboard/Dashboard"));
+const CashierDashboard = lazyWithRetry(() => import("./pages/Dashboard/CashierDashboard"));
+const Sales = lazyWithRetry(() => import("./pages/Sales/Sales"));
+const Expenses = lazyWithRetry(() => import("./pages/Expenses/Expenses"));
+const Products = lazyWithRetry(() => import("./pages/Products/Products"));
+const Inventory = lazyWithRetry(() => import("./pages/Inventory/Inventory"));
+const Staff = lazyWithRetry(() => import("./pages/Staff/Staff"));
+const Customers = lazyWithRetry(() => import("./pages/Customers/Customers"));
+const SalesHistory = lazyWithRetry(() => import("./pages/SalesHistory/SalesHistory"));
+const CashSessions = lazyWithRetry(() => import("./pages/CashSessions/CashSessions"));
+const Reports = lazyWithRetry(() => import("./pages/Reports/Reports"));
+const Accounting = lazyWithRetry(() => import("./pages/Accounting/Accounting"));
+const ActivityLog = lazyWithRetry(() => import("./pages/ActivityLog/ActivityLog"));
+const Profile = lazyWithRetry(() => import("./pages/Profile/Profile"));
+const Billing = lazyWithRetry(() => import("./pages/Billing/Billing"));
+const SyncIssues = lazyWithRetry(() => import("./pages/SyncIssues"));
 
 function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
