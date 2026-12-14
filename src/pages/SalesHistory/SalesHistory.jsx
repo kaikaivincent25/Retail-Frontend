@@ -208,7 +208,7 @@ function SalesHistory() {
                   <tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr>
                 </thead>
                 <tbody>
-                  {selectedSale.items.map((item) => (
+                  {(selectedSale.items || []).map((item) => (
                     <tr key={item.id}>
                       <td>{item.variant_name}</td>
                       <td>{item.quantity}</td>
