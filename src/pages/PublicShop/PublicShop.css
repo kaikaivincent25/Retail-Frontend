@@ -212,3 +212,79 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Focused public catalogue refinement */
+.public-shop {
+  --public-ink: var(--navy);
+  --public-muted: var(--muted);
+  --public-line: var(--line);
+  --public-soft: var(--neutral-50);
+  --public-brand: var(--color-primary);
+  --public-brand-dark: var(--color-primary-hover);
+  font-size: var(--font-size-body);
+}
+
+.public-shop-heading h1 {
+  font-size: clamp(30px, 4.2vw, 48px);
+}
+
+.public-shop-heading p,
+.public-product-description,
+.public-variant small,
+.public-checkout label,
+.public-checkout-help {
+  font-size: var(--font-size-body);
+}
+
+.public-search,
+.public-shop-categories button,
+.public-contact,
+.public-variant button,
+.public-cart button,
+.public-checkout-close,
+.public-product-dialog-close,
+.public-submit-order {
+  min-height: 44px;
+}
+
+.public-search input,
+.public-checkout input,
+.public-checkout select {
+  font-size: var(--font-size-body);
+}
+
+.public-product-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.public-product-content h2,
+.public-variant strong,
+.public-checkout-total strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 650px) {
+  .public-shop {
+    padding: 0 var(--space-3) 7rem;
+  }
+
+  .public-shop-heading h1 {
+    font-size: 30px;
+  }
+
+  .public-search input,
+  .public-checkout input,
+  .public-checkout select {
+    font-size: 16px;
+  }
+
+  .public-shop-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .public-shop-categories button {
+    flex: 0 0 auto;
+  }
+}

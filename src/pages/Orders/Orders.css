@@ -87,3 +87,70 @@
 .orders-page .pagination button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 650px) { .orders-filters { grid-template-columns: 1fr; }.order-badges { justify-content: flex-start; } }
 @media (max-width: 560px) { .orders-reminder-banner { align-items: flex-start; flex-direction: column; } }
+
+/* Focused order queue readability and touch pass */
+.orders-page {
+  padding: var(--space-6);
+  font-size: var(--font-size-body);
+}
+
+.orders-page h1 {
+  font-size: var(--font-size-3xl);
+}
+
+.orders-page header p,
+.order-card-header span,
+.order-customer span,
+.order-items,
+.order-history-event span,
+.order-history-event p {
+  font-size: var(--font-size-body);
+}
+
+.order-card,
+.orders-filters,
+.orders-empty {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.orders-refresh,
+.order-card-footer button,
+.orders-filters input,
+.orders-filters select,
+.order-history-toggle,
+.orders-page .pagination button {
+  min-height: 44px;
+  font-size: var(--font-size-body);
+}
+
+.order-status,
+.order-payment-status {
+  font-size: var(--font-size-xs);
+}
+
+.order-total,
+.order-total-block strong,
+.orders-summary strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 650px) {
+  .orders-page {
+    padding: var(--space-4) var(--space-3) var(--space-8);
+  }
+
+  .orders-filters input,
+  .orders-filters select {
+    font-size: 16px;
+  }
+
+  .order-card-footer {
+    align-items: stretch;
+  }
+
+  .order-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -770,6 +770,81 @@
     padding: 16px 12px 28px;
   }
 
+  /* Focused report readability and control sizing */
+  .reports-page {
+    padding: var(--space-8) var(--space-6) var(--space-12);
+    font-size: var(--font-size-body);
+  }
+
+  .reports-page h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .reports-page p,
+  .reports-page label,
+  .reports-page span {
+    font-size: var(--font-size-body);
+  }
+
+  .report-controls,
+  .reports-panel,
+  .reports-metric-card {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+  }
+
+  .preset-list button,
+  .date-fields input,
+  .reports-export-button {
+    min-height: 44px;
+    font-size: var(--font-size-body);
+  }
+
+  .reports-metric-value,
+  .reports-chart-value,
+  .reports-table td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reports-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .reports-table th {
+    font-size: var(--font-size-xs);
+  }
+
+  .reports-table td {
+    font-size: var(--font-size-body);
+  }
+
+  @media (max-width: 650px) {
+    .reports-page {
+      padding: var(--space-5) var(--space-3) var(--space-8);
+    }
+
+    .report-controls {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .preset-list,
+    .date-fields {
+      width: 100%;
+    }
+
+    .date-fields {
+      flex-direction: column;
+    }
+
+    .date-fields input {
+      width: 100%;
+      font-size: 16px;
+    }
+  }
+
   .reports-hero {
     min-height: 205px;
     padding: 24px 20px;

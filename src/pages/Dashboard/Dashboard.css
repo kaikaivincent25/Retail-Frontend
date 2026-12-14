@@ -1706,3 +1706,59 @@
 .dashboard-orders-table th { color: var(--muted); font-size: 10px; letter-spacing: .55px; text-transform: uppercase; }
 .dashboard-orders-table td { color: #526f89; font-size: 12px; }
 @media (max-width: 560px) { .dashboard-order-counts { grid-template-columns: 1fr; } }
+
+/* Focused dashboard hierarchy and density pass */
+.dashboard-page {
+  padding: var(--space-8) var(--space-6) var(--space-12);
+  font-size: var(--font-size-body);
+}
+
+.dashboard-header h1 {
+  font-size: var(--font-size-3xl);
+}
+
+.dashboard-welcome,
+.section-heading p,
+.card-description,
+.quick-link-content > span {
+  font-size: var(--font-size-body);
+}
+
+.summary-card,
+.dashboard-section,
+.dashboard-link-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.card-value {
+  font-size: var(--font-size-2xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-orders-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: var(--font-size-xs);
+}
+
+.dashboard-orders-table td {
+  font-size: var(--font-size-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-link-card,
+.dashboard-date {
+  min-height: 44px;
+}
+
+@media (max-width: 650px) {
+  .dashboard-page {
+    padding: var(--space-5) var(--space-3) var(--space-8);
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+}

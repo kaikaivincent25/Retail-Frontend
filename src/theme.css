@@ -347,3 +347,353 @@ body,
     box-shadow: 0 8px 24px rgba(15, 31, 51, 0.2) !important;
   }
 }
+
+/* Authoritative accessibility and shared-component refinements */
+.skip-link {
+  position: fixed;
+  z-index: 9999;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-navy-900);
+  color: #ffffff;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform var(--motion-fast) ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring, #0f766e);
+  outline-offset: 2px;
+}
+
+.app-content button,
+.app-content [role="button"] {
+  min-height: 44px;
+}
+
+.app-content input:not([type="checkbox"]):not([type="radio"]),
+.app-content select,
+.app-content textarea {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+}
+
+.app-content table {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-content table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.app-content [role="dialog"],
+.app-content .modal,
+.app-content .modal-content,
+.app-content .dialog,
+.app-content .dialog-content,
+.app-content .modal-card,
+.app-content .bulk-prompt-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop) !important;
+}
+
+.app-content .primary-button,
+.app-content .btn-primary,
+.app-content .button-primary,
+.app-content [data-variant="primary"] {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+.app-content .primary-button:hover,
+.app-content .btn-primary:hover,
+.app-content .button-primary:hover,
+.app-content [data-variant="primary"]:hover {
+  border-color: var(--color-primary-hover) !important;
+  background: var(--color-primary-hover) !important;
+}
+
+.app-content .secondary-button,
+.app-content .btn-secondary,
+.app-content .button-secondary,
+.app-content [data-variant="secondary"] {
+  border-color: var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+.app-content .ghost-button,
+.app-content .btn-ghost,
+.app-content .button-ghost,
+.app-content [data-variant="ghost"] {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--color-primary-hover) !important;
+}
+
+.app-content .danger-button,
+.app-content .btn-danger,
+.app-content .button-danger,
+.app-content [data-variant="danger"] {
+  border-color: var(--color-danger) !important;
+  background: var(--color-danger) !important;
+  color: #ffffff !important;
+}
+
+.app-content .badge,
+.app-content [class*="-badge"],
+.app-content [class*="-chip"],
+.app-content [class*="status"] {
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-content .is-success,
+.app-content .success,
+.app-content .paid,
+.app-content .synced,
+.app-content .in-stock {
+  border-color: var(--color-success-border) !important;
+  background: var(--color-success-bg) !important;
+  color: var(--color-success-text) !important;
+}
+
+.app-content .is-warning,
+.app-content .warning,
+.app-content .pending,
+.app-content .initiated,
+.app-content .low-stock {
+  border-color: var(--color-warning-border) !important;
+  background: var(--color-warning-bg) !important;
+  color: var(--color-warning-text) !important;
+}
+
+.app-content .is-danger,
+.app-content .danger,
+.app-content .failed,
+.app-content .unpaid,
+.app-content .out-of-stock,
+.app-content .cancelled {
+  border-color: var(--color-danger-border) !important;
+  background: var(--color-danger-bg) !important;
+  color: var(--color-danger-text) !important;
+}
+
+.app-content .is-info,
+.app-content .info,
+.app-content .offline {
+  border-color: var(--color-info-border) !important;
+  background: var(--color-info-bg) !important;
+  color: var(--color-info-text) !important;
+}
+
+.app-content .skeleton,
+.app-content .loading-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--neutral-100);
+}
+
+.app-content .skeleton::after,
+.app-content .loading-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  content: "";
+  animation: shared-skeleton-shimmer 1.2s ease-in-out infinite;
+  transform: translateX(-100%);
+}
+
+@keyframes shared-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (pointer: coarse), (max-width: 650px) {
+  .app-content button,
+  .app-content [role="button"] {
+    min-height: 44px;
+  }
+
+  .app-content input:not([type="checkbox"]):not([type="radio"]),
+  .app-content select,
+  .app-content textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* CSS-only dark theme. A persisted manual toggle requires state/storage logic. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #35b8a8;
+  --color-primary-hover: #72d3c2;
+  --color-primary-soft: #1d414d;
+  --brand: var(--color-primary);
+  --brand-strong: var(--color-primary-hover);
+  --brand-soft: var(--color-primary-soft);
+  --navy: #f4f7fb;
+  --ink: #dce5ef;
+  --muted: #a5b5c8;
+  --surface: #142b45;
+  --surface-raised: #1b354d;
+  --surface-inset: #203954;
+  --surface-deep: #294a66;
+  --canvas: #0d2136;
+  --line: #304762;
+  --line-soft: #263d55;
+  --line-strong: #405875;
+  --neutral-50: #203954;
+  --neutral-100: #1b354d;
+  --neutral-200: #304762;
+  --neutral-300: #405875;
+  --neutral-400: #667e94;
+  --neutral-500: #93a7bd;
+  --neutral-600: #a5b5c8;
+  --neutral-700: #c4cfdd;
+  --neutral-800: #dce5ef;
+  --neutral-900: #f4f7fb;
+  --color-success-bg: #173f35;
+  --color-success-border: #2b6857;
+  --color-success-text: #89dfbd;
+  --color-warning-bg: #4a3518;
+  --color-warning-border: #765524;
+  --color-warning-text: #f1cc7a;
+  --color-danger-bg: #4a2932;
+  --color-danger-border: #7b414d;
+  --color-danger-text: #f2a7ad;
+  --color-info-bg: #193b59;
+  --color-info-border: #2f6288;
+  --color-info-text: #96c8ed;
+  --focus-ring: #72d3c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-primary: #35b8a8;
+    --color-primary-hover: #72d3c2;
+    --color-primary-soft: #1d414d;
+    --brand: var(--color-primary);
+    --brand-strong: var(--color-primary-hover);
+    --brand-soft: var(--color-primary-soft);
+    --navy: #f4f7fb;
+    --ink: #dce5ef;
+    --muted: #a5b5c8;
+    --surface: #142b45;
+    --surface-raised: #1b354d;
+    --surface-inset: #203954;
+    --surface-deep: #294a66;
+    --canvas: #0d2136;
+    --line: #304762;
+    --line-soft: #263d55;
+    --line-strong: #405875;
+    --neutral-50: #203954;
+    --neutral-100: #1b354d;
+    --neutral-200: #304762;
+    --neutral-300: #405875;
+    --neutral-400: #667e94;
+    --neutral-500: #93a7bd;
+    --neutral-600: #a5b5c8;
+    --neutral-700: #c4cfdd;
+    --neutral-800: #dce5ef;
+    --neutral-900: #f4f7fb;
+    --color-success-bg: #173f35;
+    --color-success-border: #2b6857;
+    --color-success-text: #89dfbd;
+    --color-warning-bg: #4a3518;
+    --color-warning-border: #765524;
+    --color-warning-text: #f1cc7a;
+    --color-danger-bg: #4a2932;
+    --color-danger-border: #7b414d;
+    --color-danger-text: #f2a7ad;
+    --color-info-bg: #193b59;
+    --color-info-border: #2f6288;
+    --color-info-text: #96c8ed;
+    --focus-ring: #72d3c2;
+  }
+}
+
+:root[data-theme="dark"] .app-content table thead,
+:root[data-theme="dark"] .app-content table th,
+:root[data-theme="dark"] .app-content .top-products-table thead,
+:root[data-theme="dark"] .app-content .top-products-table th,
+:root[data-theme="dark"] .app-content .inventory-table thead,
+:root[data-theme="dark"] .app-content .sales-table thead,
+:root[data-theme="dark"] .app-content .sessions-table thead,
+:root[data-theme="dark"] .app-content .variants-table thead,
+:root[data-theme="dark"] .app-content .cashier-dashboard-table th {
+  background: #203954 !important;
+  color: #dce5ef !important;
+}
+
+:root[data-theme="dark"] .app-content tbody tr:hover {
+  background: #1b354d !important;
+}
+
+:root[data-theme="dark"] .app-content input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] .app-content select,
+:root[data-theme="dark"] .app-content textarea,
+:root[data-theme="dark"] .public-shop .public-search,
+:root[data-theme="dark"] .public-shop .public-product-card,
+:root[data-theme="dark"] .public-shop .public-checkout,
+:root[data-theme="dark"] .public-shop .public-product-dialog {
+  border-color: var(--line-strong) !important;
+  background: var(--surface-raised) !important;
+  color: var(--ink) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .app-content table thead,
+  :root:not([data-theme="light"]) .app-content table th,
+  :root:not([data-theme="light"]) .app-content .top-products-table thead,
+  :root:not([data-theme="light"]) .app-content .top-products-table th,
+  :root:not([data-theme="light"]) .app-content .inventory-table thead,
+  :root:not([data-theme="light"]) .app-content .sales-table thead,
+  :root:not([data-theme="light"]) .app-content .sessions-table thead,
+  :root:not([data-theme="light"]) .app-content .variants-table thead,
+  :root:not([data-theme="light"]) .app-content .cashier-dashboard-table th {
+    background: #203954 !important;
+    color: #dce5ef !important;
+  }
+
+  :root:not([data-theme="light"]) .app-content tbody tr:hover {
+    background: #1b354d !important;
+  }
+
+  :root:not([data-theme="light"]) .app-content input:not([type="checkbox"]):not([type="radio"]),
+  :root:not([data-theme="light"]) .app-content select,
+  :root:not([data-theme="light"]) .app-content textarea,
+  :root:not([data-theme="light"]) .public-shop .public-search,
+  :root:not([data-theme="light"]) .public-shop .public-product-card,
+  :root:not([data-theme="light"]) .public-shop .public-checkout,
+  :root:not([data-theme="light"]) .public-shop .public-product-dialog {
+    border-color: var(--line-strong) !important;
+    background: var(--surface-raised) !important;
+    color: var(--ink) !important;
+  }
+}

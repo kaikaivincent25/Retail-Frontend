@@ -36,26 +36,29 @@ function Layout({ children }) {
   }
 
   return (
-    <div className={`app-layout${sidebarCollapsed ? " sidebar-collapsed" : ""}${mobileNavigationOpen ? " mobile-navigation-open" : ""}`}>
-      <Sidebar
-        collapsed={sidebarCollapsed}
-        onToggle={() => setSidebarCollapsed((collapsed) => !collapsed)}
-        mobileOpen={mobileNavigationOpen}
-        onMobileClose={closeMobileNavigation}
-      />
-      {mobileNavigationOpen && (
-        <button className="mobile-navigation-backdrop" type="button" aria-label="Close navigation" onClick={closeMobileNavigation} />
-      )}
-      <main className="app-content" ref={contentRef}>
-        <TopNavigation
-          mobileMenuOpen={mobileNavigationOpen}
-          onMenuToggle={toggleMobileNavigation}
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className={`app-layout${sidebarCollapsed ? " sidebar-collapsed" : ""}${mobileNavigationOpen ? " mobile-navigation-open" : ""}`}>
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggle={() => setSidebarCollapsed((collapsed) => !collapsed)}
+          mobileOpen={mobileNavigationOpen}
+          onMobileClose={closeMobileNavigation}
         />
-        <div className="app-page-transition" key={location.pathname}>
-          {children}
-        </div>
-      </main>
-    </div>
+        {mobileNavigationOpen && (
+          <button className="mobile-navigation-backdrop" type="button" aria-label="Close navigation" onClick={closeMobileNavigation} />
+        )}
+        <main id="main-content" className="app-content" ref={contentRef} tabIndex="-1">
+          <TopNavigation
+            mobileMenuOpen={mobileNavigationOpen}
+            onMenuToggle={toggleMobileNavigation}
+          />
+          <div className="app-page-transition" key={location.pathname}>
+            {children}
+          </div>
+        </main>
+      </div>
+    </>
   );
 }
 

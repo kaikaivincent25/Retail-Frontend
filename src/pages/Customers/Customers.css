@@ -419,6 +419,87 @@
     flex-direction: column;
   }
 
+  /* Focused customer list and form readability */
+  .customers-page {
+    padding: var(--space-8) var(--space-6) var(--space-12);
+    font-size: var(--font-size-body);
+  }
+
+  .customers-header h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .customers-header p,
+  .customers-panel-heading p,
+  .customers-list-heading p,
+  .customers-form label,
+  .customers-form label > span {
+    font-size: var(--font-size-body);
+  }
+
+  .customers-form input,
+  .customers-form select,
+  .customers-form textarea,
+  .customers-search input,
+  .customers-form button,
+  .customers-secondary-button {
+    min-height: 44px;
+    font-size: var(--font-size-body);
+  }
+
+  .customers-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-size: var(--font-size-xs);
+  }
+
+  .customers-table td {
+    font-size: var(--font-size-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .customers-table th:first-child,
+  .customers-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
+  }
+
+  .customers-table th:first-child {
+    z-index: 3;
+    background: var(--surface-inset);
+  }
+
+  .customers-btn-ledger,
+  .customer-modal-close,
+  .customer-btn-record {
+    min-height: 44px;
+    font-size: var(--font-size-body);
+  }
+
+  @media (max-width: 650px) {
+    .customers-page {
+      padding: var(--space-5) var(--space-3) var(--space-8);
+    }
+
+    .customers-form {
+      grid-template-columns: 1fr;
+    }
+
+    .customers-form input,
+    .customers-form select,
+    .customers-form textarea,
+    .customers-search input {
+      font-size: 16px;
+    }
+
+    .customers-table {
+      min-width: 760px;
+    }
+  }
+
   .customers-reminder-placeholder {
     max-width: none;
     width: 100%;

@@ -1118,6 +1118,122 @@
   }
 }
 
+/* Focused POS usability pass */
+.sales-page {
+  gap: var(--space-5);
+  padding: var(--space-5);
+  font-size: var(--font-size-body);
+}
+
+.sales-grid-panel,
+.cart-panel {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.sales-header-row h2,
+.cart-panel > h2 {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.sales-header-row h2::after,
+.cart-panel p,
+.basket-empty-state p {
+  font-size: var(--font-size-body);
+}
+
+.view-tabs button,
+.close-till-button,
+.payment-method-card,
+.denomination-row button {
+  min-height: 44px;
+  font-size: var(--font-size-body);
+}
+
+.product-search-input {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.quick-sell-tile {
+  min-height: 148px;
+  border-radius: var(--radius-md);
+}
+
+.tile-name,
+.tile-variant,
+.quick-sell-tile span {
+  font-size: var(--font-size-body);
+}
+
+.tile-price,
+.cart-total-row span:last-child,
+.cart-line-total {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-line-qty button {
+  width: 44px;
+  height: 44px;
+}
+
+.complete-sale-button {
+  min-height: 56px;
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 650px) {
+  .sales-page {
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .sales-grid-panel,
+  .cart-panel {
+    padding: var(--space-4);
+  }
+
+  .quick-sell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-sell-tile {
+    min-height: 132px;
+  }
+
+  .product-search-input,
+  .amount-received-input,
+  .payment-method-card input {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .sales-page {
+    display: block;
+    padding: 0;
+  }
+
+  .sales-grid-panel,
+  .sales-page-heading,
+  .sales-steps,
+  .sales-view-controls,
+  .mobile-order-shortcut,
+  .sale-message {
+    display: none !important;
+  }
+
+  .cart-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
 /* Discoverable keyboard controls and plain-language checkout guidance. */
 .sales-steps {
   display: flex;
