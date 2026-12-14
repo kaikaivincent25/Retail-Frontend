@@ -2,17 +2,20 @@ import { Component } from "react";
 import "./ErrorBoundary.css";
 
 class ErrorBoundary extends Component {
-  state = { hasError: false, resetKey: null };
+  state = { hasError: false, resetKey: null, errorMessage: "" };
 
   static getDerivedStateFromProps(props, state) {
     if (props.resetKey !== state.resetKey) {
-      return { hasError: false, resetKey: props.resetKey };
+      return { hasError: false, resetKey: props.resetKey, errorMessage: "" };
     }
     return null;
   }
 
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || "An unexpected rendering error occurred.",
+    };
   }
 
   componentDidCatch(error, errorInfo) {
@@ -27,6 +30,9 @@ class ErrorBoundary extends Component {
             <span className="app-error-icon" aria-hidden="true">!</span>
             <h1>This page ran into a problem</h1>
             <p>Your data is still safe. Try loading the page again, or reload the app if the problem continues.</p>
+            <p className="app-error-cause">
+              <strong>Cause:</strong> {this.state.errorMessage}
+            </p>
             <div className="app-error-actions">
               <button type="button" onClick={() => this.setState({ hasError: false })}>
                 Try again

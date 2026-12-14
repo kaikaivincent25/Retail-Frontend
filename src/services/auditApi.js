@@ -1,4 +1,5 @@
 import api from "./api";
+import { normalizeListPage } from "./listPage";
 
 export const listActivity = ({ highRiskOnly, userId, skip = 0, limit = 50 } = {}) => {
   const params = new URLSearchParams();
@@ -6,5 +7,7 @@ export const listActivity = ({ highRiskOnly, userId, skip = 0, limit = 50 } = {}
   if (userId) params.set("user_id", userId);
   params.set("skip", skip);
   params.set("limit", limit);
-  return api.get(`/audit?${params.toString()}`).then((r) => r.data);
+  return api.get(`/audit?${params.toString()}`).then((r) =>
+    normalizeListPage(r.data, { skip, limit })
+  );
 };

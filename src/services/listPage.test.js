@@ -26,4 +26,10 @@ describe("normalizeListPage", () => {
 
     expect(normalizeListPage(page)).toBe(page);
   });
+
+  it("rejects malformed list responses instead of allowing a page to render with undefined items", () => {
+    expect(() => normalizeListPage(undefined)).toThrow(
+      "The server returned an invalid list response."
+    );
+  });
 });
