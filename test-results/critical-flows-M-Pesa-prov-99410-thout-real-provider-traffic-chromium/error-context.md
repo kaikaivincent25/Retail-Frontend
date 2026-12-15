@@ -1,0 +1,236 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: critical-flows.spec.js >> M-Pesa provider failure is shown without real provider traffic
+- Location: e2e\critical-flows.spec.js:64:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e5]:
+      - complementary "Main sidebar" [ref=e6]:
+        - generic [ref=e7]:
+          - generic [aria-hidden] [ref=e8]: R
+          - generic [ref=e9]:
+            - generic [ref=e10]: RIS
+            - generic [ref=e11]: RETAIL INFORMATION SYSTEM
+          - button "Collapse sidebar" [expanded] [ref=e12] [cursor=pointer]
+        - generic [ref=e15]: YOUR WORKSPACE
+        - navigation "Primary navigation" [ref=e16]:
+          - link "Dashboard" [ref=e17] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Sales" [ref=e25] [cursor=pointer]:
+            - /url: ""
+          - link "Customers" [ref=e31] [cursor=pointer]:
+            - /url: /customers
+          - link "Expenses" [ref=e38] [cursor=pointer]:
+            - /url: /expenses
+          - link "Cash & Deposits" [ref=e44] [cursor=pointer]:
+            - /url: /cashsessions
+          - link "Online Orders" [ref=e50] [cursor=pointer]:
+            - /url: /orders
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]: X
+            - generic [ref=e59]:
+              - generic [ref=e60]: xc02-fixture
+              - generic [ref=e61]: cashier
+          - link "Profile" [ref=e63] [cursor=pointer]:
+            - /url: /profile
+          - button "Log out" [ref=e69] [cursor=pointer]
+          - generic [ref=e73]:
+            - generic [ref=e74]: RIS
+            - generic [ref=e75]: Made for the way you work.
+      - main [ref=e76]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: Retail operations / Sales
+          - navigation "Workspace shortcuts" [ref=e79]:
+            - link "My Sales" [ref=e80] [cursor=pointer]:
+              - /url: /reports/sales
+          - generic [ref=e84]:
+            - complementary "AI business assistant" [ref=e85]:
+              - button "Open AI assistant" [ref=e86] [cursor=pointer]:
+                - generic [ref=e90]: Ask AI
+            - status [ref=e91]:
+              - generic [ref=e92]: All synced
+            - generic [ref=e93]: cashier
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [aria-hidden] [ref=e97]: R
+            - generic [ref=e98]:
+              - paragraph [ref=e99]: Retail workspace
+              - heading "Point of sale" [level=1] [ref=e101]
+              - paragraph [ref=e102]: Choose the products, take payment, and finish the sale. Use a mouse, touch screen, or keyboard.
+            - generic [ref=e103]:
+              - generic [ref=e104]: Till open
+              - button "Close till" [ref=e105] [cursor=pointer]
+              - button "Keyboard help ?" [ref=e106] [cursor=pointer]:
+                - text: Keyboard help
+                - generic [ref=e107]: "?"
+          - generic "Sale steps" [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]: "1"
+              - text: Choose products
+            - generic [aria-hidden] [ref=e111]: ›
+            - generic [ref=e112]:
+              - generic [ref=e113]: "2"
+              - text: Take payment
+            - generic [aria-hidden] [ref=e114]: ›
+            - generic [ref=e115]:
+              - generic [ref=e116]: "3"
+              - text: Finish sale
+            - generic [ref=e117]:
+              - text: Press
+              - generic [ref=e118]: "?"
+              - text: for keyboard help
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - text: Your catalogue
+                - heading "Choose products" [level=2] [ref=e122]
+              - generic [ref=e123]: 1 items
+            - generic [ref=e124]:
+              - generic [ref=e125]:
+                - button "Recommended now" [ref=e126] [cursor=pointer]
+                - button "Popular" [ref=e127] [cursor=pointer]
+                - button "All Items" [ref=e128] [cursor=pointer]
+              - textbox "Search products" [ref=e129]:
+                - /placeholder: Type a product name to find it... (F2)
+            - group "Filter products by category" [ref=e130]:
+              - generic [ref=e131]:
+                - strong [ref=e132]: Categories
+                - generic [ref=e133]: 1 available
+              - generic [ref=e134]:
+                - button "Scroll categories left" [ref=e135] [cursor=pointer]: ‹
+                - generic [ref=e136]:
+                  - button "All categories 1" [pressed] [ref=e137] [cursor=pointer]:
+                    - text: All categories
+                    - generic [ref=e138]: "1"
+                  - button "Drinks 1" [ref=e139] [cursor=pointer]:
+                    - text: Drinks
+                    - generic [ref=e140]: "1"
+                - button "Scroll categories right" [ref=e141] [cursor=pointer]: ›
+            - generic [ref=e142]: Balanced product selection · 10:30–16:00
+            - button "Fixture Coffee, Small. Select to add to basket" [ref=e144] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e145]: F
+              - generic [ref=e146]: Fixture Coffee
+              - generic [ref=e147]: Small
+              - generic [ref=e148]: 5 in stock
+              - generic [ref=e149]: Ksh 10.00
+          - generic [ref=e150]:
+            - generic [ref=e151]:
+              - generic [ref=e152]:
+                - text: Step 2 · Review items
+                - heading "Customer's order" [level=2] [ref=e153]
+              - generic [ref=e154]: 0 items
+            - generic [ref=e156]:
+              - generic [aria-hidden] [ref=e157]: ▣
+              - strong [ref=e158]: No items added yet
+              - paragraph [ref=e159]: Choose a product from the list to begin.
+            - generic [ref=e160]:
+              - generic [ref=e161]:
+                - generic [ref=e162]: Total
+                - generic [ref=e163]: Ksh 0.00
+              - generic [ref=e164]:
+                - generic [ref=e165]: Step 3 · How will the customer pay?
+                - generic [ref=e166]: Choose how the customer is paying
+              - group "Payment method" [ref=e167]:
+                - button "Cash Pay in person · F6" [pressed] [ref=e168] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e169]: KSh
+                  - generic [ref=e170]:
+                    - strong [ref=e171]: Cash
+                    - generic [ref=e172]: Pay in person · F6
+                - button "M-Pesa Send STK prompt · F7" [ref=e173] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e174]: M
+                  - generic [ref=e175]:
+                    - strong [ref=e176]: M-Pesa
+                    - generic [ref=e177]: Send STK prompt · F7
+                - button "On Credit Customer account" [ref=e178] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e179]: ⏱
+                  - generic [ref=e180]:
+                    - strong [ref=e181]: On Credit
+                    - generic [ref=e182]: Customer account
+              - generic [ref=e183]:
+                - text: Cash received from customer
+                - generic [ref=e184]: Enter the amount handed over · F4
+              - generic [ref=e185]:
+                - button "Ksh 100.00" [ref=e186] [cursor=pointer]
+                - button "Ksh 200.00" [ref=e187] [cursor=pointer]
+                - button "Ksh 500.00" [ref=e188] [cursor=pointer]
+                - button "Ksh 1,000.00" [ref=e189] [cursor=pointer]
+              - spinbutton "Cash received from customer Enter the amount handed over · F4" [ref=e190]
+              - button "Cart is empty" [disabled] [ref=e191]
+              - paragraph [ref=e192]:
+                - text: "Keyboard: press"
+                - generic [ref=e193]: F9
+                - text: ", then"
+                - generic [ref=e194]: Enter
+                - text: to finish.
+  - dialog "Please read before continuing" [ref=e196]:
+    - banner [ref=e197]:
+      - generic [ref=e198]: Development preview
+      - heading "Please read before continuing" [level=1] [ref=e199]
+      - paragraph [ref=e200]: This site is not ready for live use. Review these terms before accessing the application.
+    - generic [ref=e201]:
+      - generic [ref=e202]:
+        - generic [ref=e203]: "1"
+        - generic [ref=e204]:
+          - heading "Development preview only" [level=2] [ref=e205]
+          - paragraph [ref=e206]: This application is still being built and is provided only for evaluation, demonstration, and development. It is not ready for production or for running a real business.
+      - generic [ref=e207]:
+        - generic [ref=e208]: "2"
+        - generic [ref=e209]:
+          - heading "Mock data and simulated actions" [level=2] [ref=e210]
+          - paragraph [ref=e211]: Information shown here may be fictional, incomplete, inaccurate, or generated for testing. Sales, payments, stock changes, reports, receipts, staff records, and other actions may be simulated. A success message or receipt does not confirm that a real transaction, payment, delivery, or record exists.
+      - generic [ref=e212]:
+        - generic [ref=e213]: "3"
+        - generic [ref=e214]:
+          - heading "Do not enter real or sensitive information" [level=2] [ref=e215]
+          - paragraph [ref=e216]: Use invented test details only. Do not enter real customer, employee, supplier, financial, payment-card, account, health, identity, or other confidential or sensitive information. Do not use this preview to collect or store information about real people.
+      - generic [ref=e217]:
+        - generic [ref=e218]: "4"
+        - generic [ref=e219]:
+          - heading "Data may change or disappear" [level=2] [ref=e220]
+          - paragraph [ref=e221]: Test data may be reset, altered, duplicated, exposed to other testers, or removed at any time without notice. Do not rely on this application as a backup or as the authoritative record of any business activity.
+      - generic [ref=e222]:
+        - generic [ref=e223]: "5"
+        - generic [ref=e224]:
+          - heading "No operational or financial reliance" [level=2] [ref=e225]
+          - paragraph [ref=e226]: Do not use this preview to make business, accounting, tax, inventory, staffing, or financial decisions. Do not use it to process real payments, fulfil real orders, or manage live operations.
+      - generic [ref=e227]:
+        - generic [ref=e228]: "6"
+        - generic [ref=e229]:
+          - heading "Availability and support" [level=2] [ref=e230]
+          - paragraph [ref=e231]: Features may be unfinished, unavailable, or changed without notice. The preview is provided without a promise of uninterrupted access, support, accuracy, security, or fitness for a particular purpose.
+      - generic [ref=e232]:
+        - generic [ref=e233]: "7"
+        - generic [ref=e234]:
+          - heading "Responsible access" [level=2] [ref=e235]
+          - paragraph [ref=e236]: Use the preview lawfully and only as intended for testing. Do not attempt to access another person’s account or data, disrupt the service, bypass access controls, or upload harmful code.
+      - generic [ref=e237]:
+        - generic [ref=e238]: "8"
+        - generic [ref=e239]:
+          - heading "Acceptance and updates" [level=2] [ref=e240]
+          - paragraph [ref=e241]: By selecting “Accept and continue,” you confirm that you have read and agree to these development-preview terms. If you do not agree, do not proceed. These terms may be updated; a new version will ask you to accept again before continuing.
+    - contentinfo [ref=e242]:
+      - generic [ref=e243] [cursor=pointer]:
+        - checkbox "I have read and agree to these development-preview terms." [active] [ref=e244]
+        - generic [ref=e245]: I have read and agree to these development-preview terms.
+      - button "Accept and continue" [disabled] [ref=e246]
+      - paragraph [ref=e247]: Your acceptance is saved on this device. You will only be asked again if these terms change or browser storage is cleared. If you do not agree, close this page without proceeding.
+```
