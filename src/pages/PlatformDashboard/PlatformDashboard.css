@@ -51,6 +51,8 @@
 .platform-actions { flex-wrap:wrap; }
 .platform-plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:14px; }
 .platform-plan-editor { display:grid; align-content:start; gap:14px; min-width:0; padding:17px; border:1px solid #d7e6f1; border-radius:12px; background:#fbfdff; }
+.platform-plan-active { display:flex; align-items:center; gap:7px; color:#4d6880; font-size:11px; font-weight:700; }
+.platform-plan-active input { accent-color:#287ba9; }
 .platform-plan-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .platform-plan-heading h3 { margin:5px 0 0; color:#285b83; font-size:18px; }
 .platform-plan-state { padding:4px 8px; border-radius:999px; font-size:10px; font-weight:750; }

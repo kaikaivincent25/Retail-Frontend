@@ -14,16 +14,16 @@ const PLAN_DETAILS = {
     audience: "For getting started",
   },
   starter: {
-    tagline: "Add more day-to-day control as your shop grows.",
-    audience: "For small teams",
+    tagline: "Full access to every shop feature, with flexible billing.",
+    audience: "Full access",
   },
   business: {
-    tagline: "Turn shop activity into clearer business decisions.",
-    audience: "For growing shops",
+    tagline: "Full access to every shop feature, with flexible billing.",
+    audience: "Full access",
   },
   pro: {
-    tagline: "Give a larger team more room to work together.",
-    audience: "For larger teams",
+    tagline: "Full access to every shop feature, with flexible billing.",
+    audience: "Full access",
   },
 };
 
@@ -185,6 +185,16 @@ function Billing() {
       : billing.status === "active"
         ? `${billing.days_remaining} days in this billing period`
         : "Review your plan options below";
+  const currentPlanPrice = billing.billing_cycle === "six_month"
+    ? billing.plan.six_month_price
+    : billing.billing_cycle === "annual"
+      ? billing.plan.annual_price
+      : billing.plan.monthly_price;
+  const cycleSuffix = {
+    monthly: "per month",
+    six_month: "every 6 months",
+    annual: "per year",
+  };
 
   return (
     <main className="billing-page">
@@ -222,17 +232,17 @@ function Billing() {
           <p>
             {isTrialing
               ? trialCancellationPending
-                ? "Your trial remains active until its original end date. Resume it here any time before then; paid plans become available only after the trial ends."
-                : "Your trial includes Business plan access. You can cancel and resume it until the original end date; paid plans become available only after the trial ends."
+                ? "Your full-access trial remains active until its original end date. Resume it here any time before then; paid plans become available only after the trial ends."
+                : "Your trial includes full access to paid features. You can cancel and resume it until the original end date; paid plans become available only after the trial ends."
               : PLAN_DETAILS[billing.plan.code]?.tagline || "Your shop plan and included features."}
           </p>
         </div>
         <div className="billing-current-price">
-          <strong>{isFreePlan ? "Free" : money.format(billing.plan.monthly_price)}</strong>
-          {!isFreePlan && <span>per month</span>}
+          <strong>{isFreePlan ? "Free" : money.format(currentPlanPrice ?? billing.plan.monthly_price)}</strong>
+          {!isFreePlan && <span>{isTrialing ? "trial access" : cycleSuffix[billing.billing_cycle]}</span>}
           {canStartTrial && (
             <button type="button" className="billing-trial-button" onClick={startTrial} disabled={startingTrial}>
-              {startingTrial ? "Starting your trial…" : "Try Business free for 45 days"}
+              {startingTrial ? "Starting your trial…" : "Try full access free for 45 days"}
             </button>
           )}
           {isTrialing && !trialCancellationPending && (
@@ -257,27 +267,26 @@ function Billing() {
         <div className="billing-section-heading">
           <div>
             <span className="billing-card-label">CHOOSE YOUR NEXT STEP</span>
-            <h2 id="billing-plans-title">Compare plans</h2>
-            <p>All prices are in Kenyan shillings. Choose a monthly or annual billing cycle.</p>
+            <h2 id="billing-plans-title">Choose your plan</h2>
+            <p>All prices are in Kenyan shillings. Every paid term includes the same full feature set.</p>
           </div>
           <div className="billing-checkout-controls">
             <div className="billing-cycle-toggle" role="group" aria-label="Billing cycle">
-              <button
-                type="button"
-                className={billingCycle === "monthly" ? "active" : ""}
-                aria-pressed={billingCycle === "monthly"}
-                onClick={() => setBillingCycle("monthly")}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                className={billingCycle === "annual" ? "active" : ""}
-                aria-pressed={billingCycle === "annual"}
-                onClick={() => setBillingCycle("annual")}
-              >
-                Annual
-              </button>
+              {[
+                ["monthly", "Monthly"],
+                ["six_month", "Every 6 months"],
+                ["annual", "Annually"],
+              ].map(([cycle, label]) => (
+                <button
+                  key={cycle}
+                  type="button"
+                  className={billingCycle === cycle ? "active" : ""}
+                  aria-pressed={billingCycle === cycle}
+                  onClick={() => setBillingCycle(cycle)}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
             <label className="billing-phone-field" htmlFor="billing-phone-number">
               <span>M-Pesa number</span>
@@ -310,10 +319,17 @@ function Billing() {
             const teamSize = plan.max_users
               ? `Up to ${plan.max_users} active team members`
               : "Unlimited team members";
-            const displayedPrice = billingCycle === "annual" && plan.annual_price
-              ? plan.annual_price
-              : plan.monthly_price;
-            const priceSuffix = billingCycle === "annual" && plan.annual_price ? "/ year" : "/ month";
+            const displayedPrice = billingCycle === "six_month"
+              ? plan.six_month_price
+              : billingCycle === "annual"
+                ? plan.annual_price
+                : plan.monthly_price;
+            const priceSuffix = {
+              monthly: "/ month",
+              six_month: "/ 6 months",
+              annual: "/ year",
+            }[billingCycle];
+            const hasSelectedPrice = displayedPrice !== null && displayedPrice !== undefined && displayedPrice > 0;
             let buttonLabel = isCurrent
               ? "Current plan"
               : isLockedDuringTrial
@@ -330,19 +346,19 @@ function Billing() {
                 key={plan.code}
               >
                 <div className="billing-plan-badges">
-                  {isRecommended && <span className="billing-recommended-badge">MOST POPULAR</span>}
+                  {isRecommended && <span className="billing-recommended-badge">FULL ACCESS</span>}
                   {isCurrent && <span className="billing-current-badge">YOUR PLAN</span>}
                 </div>
                 <span className="billing-plan-audience">{planDescription?.audience || "Flexible plan"}</span>
                 <h3>{plan.name}</h3>
                 <p className="billing-plan-tagline">{planDescription?.tagline || "Tools to help your shop run smoothly."}</p>
                 <div className="billing-plan-price">
-                  <strong>{isPaid ? money.format(displayedPrice) : "Free"}</strong>
-                  <span>{isPaid ? priceSuffix : ""}</span>
+                  <strong>{isPaid ? hasSelectedPrice ? money.format(displayedPrice) : "Not set" : "Free"}</strong>
+                  <span>{isPaid && hasSelectedPrice ? priceSuffix : ""}</span>
                 </div>
                 <div className="billing-plan-team">{teamSize}</div>
                 <div className="billing-plan-includes">
-                  {plan.code === "free" ? "Included with Free:" : "Everything on Free, plus:"}
+                  {plan.code === "free" ? "Included with Free:" : "All features included on every term:"}
                 </div>
                 <ul className="billing-feature-list">
                   {features.length > 0
@@ -353,7 +369,7 @@ function Billing() {
                   <button
                     type="button"
                     className="billing-plan-button"
-                    disabled={isCurrent || isLockedDuringTrial || Boolean(checkoutPlan)}
+                    disabled={isCurrent || isLockedDuringTrial || Boolean(checkoutPlan) || !hasSelectedPrice}
                     onClick={() => startMpesaCheckout(plan)}
                   >
                     {buttonLabel}
@@ -367,7 +383,7 @@ function Billing() {
             );
           })}
         </div>
-        <p className="billing-payment-note">Payments are made securely through M-Pesa. Your plan changes after payment is confirmed.</p>
+        <p className="billing-payment-note">Payments are made securely through M-Pesa. Your plan changes after payment is confirmed and runs for the selected term.</p>
       </section>
     </main>
   );

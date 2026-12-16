@@ -4,6 +4,7 @@ import platformApi, { listPlatformUsers, updatePlatformUser } from "../../servic
 import "./PlatformDashboard.css";
 
 const FEATURE_LABELS = {
+  "inventory.reports": "Stock insights",
   "reports.basic": "Daily sales reports",
   "reports.full": "Detailed reports",
   "reports.export": "Report exports",
@@ -130,8 +131,10 @@ function PlatformDashboard() {
     try {
       const payload = {
         monthly_price: Number(plan.monthly_price),
+        six_month_price: plan.six_month_price === "" || plan.six_month_price === null ? null : Number(plan.six_month_price),
         annual_price: plan.annual_price === "" || plan.annual_price === null ? null : Number(plan.annual_price),
         max_users: plan.max_users === "" || plan.max_users == null ? null : Number(plan.max_users),
+        is_active: Boolean(plan.is_active),
         features: Object.fromEntries(
           PLAN_FEATURE_OPTIONS.map(([feature]) => [feature, Boolean(plan.features?.[feature])]),
         ),
@@ -216,10 +219,19 @@ function PlatformDashboard() {
             >
               <div className="platform-plan-heading">
                 <div><span className="platform-kicker">{plan.code}</span><h3>{plan.name}</h3></div>
-                <span className={`platform-plan-state ${plan.is_active ? "is-active" : "is-inactive"}`}>{plan.is_active ? "Active" : "Inactive"}</span>
+                <label className="platform-plan-active">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(plan.is_active)}
+                    disabled={plan.code === "free"}
+                    onChange={(event) => updatePlanDraft(plan.code, { is_active: event.target.checked })}
+                  />
+                  {plan.is_active ? "Active for checkout" : "Inactive"}
+                </label>
               </div>
               <div className="platform-plan-fields">
                 <label>Monthly price (KES)<input type="number" min="0" step="1" required disabled={plan.code === "free"} value={plan.monthly_price} onChange={(event) => updatePlanDraft(plan.code, { monthly_price: event.target.value })} /></label>
+                <label>6-month price (KES)<input type="number" min="0" step="1" disabled={plan.code === "free"} value={plan.six_month_price ?? ""} placeholder="Not set" onChange={(event) => updatePlanDraft(plan.code, { six_month_price: event.target.value })} /></label>
                 <label>Annual price (KES)<input type="number" min="0" step="1" disabled={plan.code === "free"} value={plan.annual_price ?? ""} placeholder="Not set" onChange={(event) => updatePlanDraft(plan.code, { annual_price: event.target.value })} /></label>
                 <label>Active team members<input type="number" min="1" step="1" value={plan.max_users ?? ""} placeholder="Unlimited" onChange={(event) => updatePlanDraft(plan.code, { max_users: event.target.value === "" ? null : event.target.value })} /></label>
               </div>
@@ -240,7 +252,7 @@ function PlatformDashboard() {
             </form>
           ))}
         </div>
-        <p className="platform-plan-note">Annual prices are configurable; online checkout currently charges the monthly plan price. All plan changes are audited.</p>
+        <p className="platform-plan-note">Prices, feature access, team limits, and checkout availability are editable. New customers can choose monthly, six-month, or annual billing; changes are audited.</p>
       </section>
       <section className="platform-panel">
         <div className="platform-panel-heading"><div><span className="platform-kicker">TENANTS</span><h2>Registered shops</h2></div><span>{shops.length} shops</span></div>
