@@ -1504,6 +1504,13 @@
   opacity: 0.65;
 }
 
+.reports-print-error {
+  max-width: 240px;
+  color: #ffe3df;
+  font-size: 11px;
+  text-align: right;
+}
+
 @media (max-width: 800px) {
   .reports-hero-actions {
     align-items: flex-start;
@@ -2160,6 +2167,157 @@
 
   .reports-plan-gate-core > div {
     display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+.management-insights {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 18px;
+  padding: 22px;
+  border: 1px solid #d5e5e0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f8fcfa, #fff);
+  color: var(--reports-ink);
+}
+
+.management-insights-summary {
+  padding: 0 0 16px;
+  border-bottom: 1px solid #dce8e3;
+}
+
+.management-insights-kicker {
+  color: #38745f;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+
+.management-insights-summary h2 {
+  margin: 6px 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.2;
+}
+
+.management-insights-summary p {
+  max-width: 900px;
+  margin: 0;
+  color: #4b5c55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.management-insights-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.management-insights-columns h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.management-insights-list,
+.management-actions-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.management-insights-list li,
+.management-actions-list li {
+  display: grid;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 3px solid #8bb9a5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.management-insights-list li span,
+.management-actions-list li span,
+.management-insights-no-actions {
+  color: var(--reports-muted);
+}
+
+.management-actions-list li {
+  border-left-color: #d3a94f;
+}
+
+.management-actions-list li a {
+  width: fit-content;
+  color: var(--brand-strong);
+  font-weight: 750;
+}
+
+.management-data-notes {
+  padding: 12px 14px;
+  border: 1px solid #e8dfc2;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #765c1c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.management-data-notes ul {
+  display: grid;
+  gap: 3px;
+  margin: 5px 0 0;
+  padding-left: 18px;
+}
+
+@media print {
+  .management-insights {
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+    padding: 12px !important;
+    border: 1px solid #aaa !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    break-inside: auto;
+  }
+
+  .management-insights-summary {
+    padding-bottom: 9px !important;
+  }
+
+  .management-insights-summary h2 {
+    font-size: 18px !important;
+  }
+
+  .management-insights-summary p,
+  .management-insights-list li,
+  .management-actions-list li {
+    font-size: 10px !important;
+  }
+
+  .management-insights-columns {
+    gap: 14px !important;
+  }
+
+  .management-data-notes {
+    padding: 8px 10px !important;
+    border-radius: 0 !important;
+    font-size: 9px !important;
+  }
+
+  .management-actions-list li a {
+    color: #222 !important;
+    text-decoration: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .management-insights {
+    padding: 17px;
+  }
+
+  .management-insights-columns {
     grid-template-columns: 1fr;
   }
 }

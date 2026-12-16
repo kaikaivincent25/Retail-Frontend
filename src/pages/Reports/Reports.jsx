@@ -5,6 +5,8 @@ import { getPeriodSummary } from "../../services/reportsApi";
 import { getReceiptProfile } from "../../services/profileApi";
 import api from "../../services/api";
 import { formatCurrency } from "../../utils/money";
+import { buildReportInsights } from "./reportInsights";
+import { openReportPrintView } from "./reportPrintView";
 import "./Reports.css";
 
 function isoDaysAgo(n) {
@@ -57,6 +59,7 @@ function Reports() {
   const [reportPlans, setReportPlans] = useState(null);
   const [planOptionsError, setPlanOptionsError] = useState("");
   const [shopProfile, setShopProfile] = useState(null);
+  const [printError, setPrintError] = useState("");
 
   useEffect(() => {
     getReceiptProfile()
@@ -140,6 +143,11 @@ function Reports() {
     setEndDate(preset.end());
   }
 
+  function handlePrintReport() {
+    const opened = openReportPrintView(report, insights, shopProfile, user?.full_name);
+    setPrintError(opened ? "" : "Allow pop-ups for this site to open the report print view.");
+  }
+
   const dailyBreakdown = report?.daily_breakdown ?? [];
   const topProducts = report?.top_products ?? [];
   const lossMakingProducts = report?.loss_making_products ?? [];
@@ -148,13 +156,18 @@ function Reports() {
     (best, day) => (Number(day.net_sales || 0) > Number(best?.net_sales || 0) ? day : best),
     null,
   );
+  const periodDayCount = Math.max(
+    1,
+    Math.round((Date.parse(endDate) - Date.parse(startDate)) / 86400000) + 1,
+  );
   const averageDailySales = dailyBreakdown.length
-    ? Number(report.net_sales || 0) / dailyBreakdown.length
+    ? Number(report.net_sales || 0) / periodDayCount
     : 0;
   const maxProductQuantity = Math.max(...topProducts.map((product) => Number(product.quantity_sold || 0)), 1);
   const activePreset = PRESETS.find(
     (preset) => preset.start() === startDate && preset.end() === endDate,
   );
+  const insights = report ? buildReportInsights(report) : null;
 
   if (!loading && planRestricted) {
     const isFeaturePaused = restrictionType === "feature-paused";
@@ -269,11 +282,12 @@ function Reports() {
           <button
             className="reports-print-button"
             type="button"
-            onClick={() => window.print()}
+            onClick={handlePrintReport}
             disabled={loading || !report}
           >
-            Print report
+            Open print view
           </button>
+          {printError && <span className="reports-print-error" role="alert">{printError}</span>}
         </div>
       </section>
 
@@ -334,11 +348,57 @@ function Reports() {
         <>
           <div className="reports-section-intro">
             <div>
-              <span>PERFORMANCE SNAPSHOT</span>
-              <h2>Business at a glance</h2>
+              <span>MANAGEMENT REPORT</span>
+              <h2>What happened and what to review</h2>
             </div>
-            <p>Key figures for the selected reporting period.</p>
+            <p>Evidence-led findings for {formatShortDate(startDate)} – {formatShortDate(endDate)}.</p>
           </div>
+          <section className="management-insights" aria-labelledby="management-insights-title">
+            <div className="management-insights-summary">
+              <span className="management-insights-kicker">EXECUTIVE SUMMARY</span>
+              <h2 id="management-insights-title">{insights.headline}</h2>
+              <p>{insights.summary}</p>
+            </div>
+            <div className="management-insights-columns">
+              <div>
+                <h3>What the numbers indicate</h3>
+                <ul className="management-insights-list">
+                  {insights.findings.map((finding) => (
+                    <li key={finding.title}>
+                      <strong>{finding.title}</strong>
+                      <span>{finding.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Recommended follow-up</h3>
+                {insights.actions.length > 0 ? (
+                  <ul className="management-actions-list">
+                    {insights.actions.map((action) => (
+                      <li key={action.title}>
+                        <strong>{action.title}</strong>
+                        <span>{action.text}</span>
+                        {action.href && <Link to={action.href}>{action.linkText}</Link>}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="management-insights-no-actions">
+                    No follow-up could be suggested from the available data.
+                  </p>
+                )}
+              </div>
+            </div>
+            {insights.dataNotes.length > 0 && (
+              <div className="management-data-notes" role="note">
+                <strong>Data limitations</strong>
+                <ul>
+                  {insights.dataNotes.map((note) => <li key={note}>{note}</li>)}
+                </ul>
+              </div>
+            )}
+          </section>
           <section
             className={`profit-status profit-status--${report.cost_data_complete ? report.profit_status : "incomplete"}`}
             aria-live="polite"
@@ -350,7 +410,7 @@ function Reports() {
             </strong>
             <span>
               {!report.cost_data_complete
-                ? "Some sold items had no recorded cost. Update stock costs for a reliable result."
+                ? "Estimated profit is provisional. Review the data limitations and complete missing costs before relying on it."
                 : "Estimated net profit includes cost of goods sold, recorded expenses, staff use, and stock write-offs."}
             </span>
             {!report.cost_data_complete && report.missing_cost_products?.length > 0 && (
@@ -454,7 +514,7 @@ function Reports() {
                 <>
                   <div className="sales-insights">
                     <div>
-                      <span>Daily average</span>
+                      <span>Average per calendar day</span>
                       <strong>{formatCurrency(averageDailySales)}</strong>
                     </div>
                     <div>
