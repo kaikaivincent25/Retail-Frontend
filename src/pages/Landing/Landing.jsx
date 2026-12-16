@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import "./Landing.css";
@@ -10,7 +11,9 @@ const benefits = [
 
 function Landing() {
   const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   const appDestination = user?.role === "cashier" ? "/sales" : "/dashboard";
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="lp-page">
@@ -19,7 +22,23 @@ function Landing() {
           <span className="lp-brand-mark"><img src="/pwa-192x192.png" alt="" /></span>
           <span><strong className="lp-brand-name">RIS</strong><span className="lp-brand-caption">Retail Information System</span></span>
         </Link>
-        <div className="lp-nav-links"><a href="#benefits">Why RIS</a><a href="#workflow">How it works</a><a href="#ordering">Online ordering</a></div>
+        <div className={`lp-nav-links${menuOpen ? " is-open" : ""}`} id="lp-nav-links">
+          <a href="#benefits" onClick={closeMenu}>Why RIS</a>
+          <a href="#workflow" onClick={closeMenu}>How it works</a>
+          <a href="#ordering" onClick={closeMenu}>Online ordering</a>
+        </div>
+        <button
+          type="button"
+          className={`lp-menu-toggle${menuOpen ? " is-open" : ""}`}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="lp-nav-links"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <div className="lp-nav-actions">
           {user ? <Link to={appDestination} className="lp-btn lp-btn-small">Open workspace <span aria-hidden="true">→</span></Link> : <><Link to="/login" className="lp-login-link">Log in</Link><Link to="/signup" className="lp-btn lp-btn-small">Start free <span aria-hidden="true">→</span></Link></>}
         </div>

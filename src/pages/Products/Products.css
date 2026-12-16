@@ -2403,3 +2403,81 @@
   .csv-ai-tools { align-items: stretch; flex-direction: column; }
   .csv-ai-actions { justify-content: flex-start; }
 }
+
+.products-page {
+  --products-ink: var(--navy);
+  --products-muted: var(--muted);
+  --products-line: var(--line);
+  --products-blue: var(--brand);
+  --products-blue-dark: var(--brand-strong);
+}
+
+.products-page-heading {
+  border-color: var(--line);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(103, 197, 193, 0.18), transparent 31%),
+    linear-gradient(125deg, #fff, #f1f8f6);
+  box-shadow: 0 12px 28px rgba(20, 43, 69, 0.07);
+}
+
+.products-page-heading::after {
+  border-color: rgba(15, 118, 110, 0.16);
+  box-shadow: 0 0 0 24px rgba(15, 118, 110, 0.04), 0 0 0 48px rgba(15, 118, 110, 0.025);
+}
+
+.products-eyebrow::before {
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.products-total,
+.new-product-form,
+.inventory-section,
+.product-public-toggle,
+.new-product-variants,
+.csv-import-panel {
+  border-color: var(--line);
+}
+
+.new-product-form,
+.inventory-section {
+  background: linear-gradient(145deg, #fff, #f8fbfa);
+  box-shadow: 0 10px 26px rgba(20, 43, 69, 0.06);
+}
+
+.inventory-controls,
+.product-search,
+.new-product-variants,
+.csv-ai-tools {
+  border-color: var(--line);
+  background: #f5f9f7;
+}
+
+.products-page .product-field input:focus,
+.products-page .product-field select:focus,
+.products-page .product-field textarea:focus,
+.csv-opening-quantity:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.product-card {
+  border-color: var(--line);
+}
+
+.product-card:hover {
+  border-color: var(--brand);
+}
+
+.csv-preview-table th {
+  background: #edf4f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-page *,
+  .products-page *::before,
+  .products-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

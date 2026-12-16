@@ -213,3 +213,60 @@
 .cashier-order-counts strong { color: #173a52; font-size: 19px; }
 .cashier-order-counts span { color: var(--muted); font-size: 10px; }
 @media (max-width: 560px) { .cashier-order-counts { grid-template-columns: 1fr; } }
+
+.cashier-dashboard-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.cashier-start-sale {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.cashier-start-sale:hover {
+  transform: translateY(-1px);
+  background: var(--brand-strong);
+}
+
+.cashier-start-sale:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--brand));
+  outline-offset: 3px;
+}
+
+.cashier-start-sale span {
+  font-size: 17px;
+  transition: transform 160ms ease;
+}
+
+.cashier-start-sale:hover span {
+  transform: translateX(3px);
+}
+
+@media (max-width: 760px) {
+  .cashier-dashboard-header-actions {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-start-sale,
+  .cashier-start-sale span {
+    transition: none;
+  }
+}

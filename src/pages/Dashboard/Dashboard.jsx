@@ -227,6 +227,37 @@ function Dashboard() {
         </div>
       </section>
 
+      <section className="dashboard-quick-actions" aria-labelledby="dashboard-quick-actions-title">
+        <div className="section-heading">
+          <div>
+            <h2 id="dashboard-quick-actions-title">Quick actions</h2>
+            <p>Get to the tasks you use most, without leaving your overview.</p>
+          </div>
+        </div>
+        <div className="dashboard-action-grid">
+          <Link to="/sales" className="dashboard-action-card">
+            <span className="dashboard-action-icon" aria-hidden="true">↗</span>
+            <span><strong>Start a sale</strong><small>Open the point of sale</small></span>
+            <span className="dashboard-action-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link to="/products" className="dashboard-action-card">
+            <span className="dashboard-action-icon" aria-hidden="true">＋</span>
+            <span><strong>Manage products</strong><small>Update your catalogue</small></span>
+            <span className="dashboard-action-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link to="/inventory" className="dashboard-action-card">
+            <span className="dashboard-action-icon" aria-hidden="true">▦</span>
+            <span><strong>Review inventory</strong><small>Check stock levels</small></span>
+            <span className="dashboard-action-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link to="/reports" className="dashboard-action-card">
+            <span className="dashboard-action-icon" aria-hidden="true">⌁</span>
+            <span><strong>View reports</strong><small>Understand performance</small></span>
+            <span className="dashboard-action-arrow" aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
       <section className="dashboard-section dashboard-orders-section">
         <div className="section-heading products-heading">
           <div>

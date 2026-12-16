@@ -46,14 +46,19 @@ function CashierDashboard() {
           <h1>Welcome back{user?.full_name ? `, ${user.full_name}` : ""}</h1>
           <p>Shop-wide sales and till reconciliation, all in one place.</p>
         </div>
-        <time dateTime={summary.date}>
-          {new Date(`${summary.date}T00:00:00`).toLocaleDateString(undefined, {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}
-        </time>
+        <div className="cashier-dashboard-header-actions">
+          <Link to="/sales" className="cashier-start-sale">
+            Start a sale <span aria-hidden="true">→</span>
+          </Link>
+          <time dateTime={summary.date}>
+            {new Date(`${summary.date}T00:00:00`).toLocaleDateString(undefined, {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </time>
+        </div>
       </header>
 
       <section className="cashier-dashboard-cards" aria-label="Today's shop sales summary">
