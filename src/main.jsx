@@ -5,6 +5,7 @@ import './design.css'
 import App from './App.jsx'
 import './theme.css'
 import './ui-recommendations.css'
+import './layout-recommendations.css'
 import { startSync } from './sync.js'
 
 createRoot(document.getElementById('root')).render(

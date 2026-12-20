@@ -1,0 +1,1024 @@
+/* Modern POS page arrangements. Frontend presentation only. */
+
+:root {
+  --page-max: 1480px;
+  --page-pad: clamp(18px, 2.4vw, 36px);
+  --section-gap: clamp(16px, 2vw, 24px);
+  --control-height: 44px;
+}
+
+.app-content {
+  background: var(--canvas) !important;
+}
+
+.app-content .app-page-transition {
+  min-height: calc(100vh - 72px);
+  padding: var(--page-pad);
+}
+
+.app-content :is(
+  .dashboard-page,
+  .cashier-dashboard,
+  .sales-page,
+  .expenses-page,
+  .products-page,
+  .inventory-page,
+  .staff-page,
+  .customers-page,
+  .orders-page,
+  .sales-history-page,
+  .cash-sessions-page,
+  .reports-page,
+  .accounting-page,
+  .activity-page,
+  .profile-page,
+  .billing-page,
+  .sync-issues-page,
+  .platform-page
+) {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+/* Shared page headers and section headings */
+.app-content :is(
+  .dashboard-header,
+  .cashier-dashboard-header,
+  .sales-page-heading,
+  .expenses-header,
+  .products-page-heading,
+  .inventory-header,
+  .staff-header,
+  .customers-header,
+  .orders-header,
+  .page-title-row,
+  .reports-hero,
+  .accounting-header,
+  .activity-header,
+  .profile-header,
+  .billing-heading,
+  .platform-header
+) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: var(--section-gap);
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: 18px;
+}
+
+.app-content :is(
+  .dashboard-header-copy,
+  .cashier-dashboard-header > div:first-child,
+  .sales-page-heading-copy,
+  .expenses-header > div:first-child,
+  .products-page-heading > div:first-child,
+  .inventory-header > div:first-child,
+  .staff-heading-copy,
+  .orders-header > div:first-child,
+  .reports-hero-content,
+  .accounting-header > div:first-child,
+  .activity-header,
+  .profile-header > div:first-child,
+  .billing-heading-copy,
+  .platform-header > div:first-child
+) {
+  min-width: 0;
+}
+
+.app-content :is(
+  .dashboard-header h1,
+  .cashier-dashboard-header h1,
+  .sales-page-heading h1,
+  .expenses-header h1,
+  .products-page-heading h1,
+  .inventory-header h1,
+  .staff-header h1,
+  .orders-header h1,
+  .reports-hero h1,
+  .accounting-header h1,
+  .activity-header h1,
+  .profile-header h1,
+  .billing-heading h1,
+  .platform-header h1
+) {
+  margin: 4px 0 8px;
+  line-height: 1.12;
+}
+
+.app-content :is(
+  .dashboard-header p,
+  .cashier-dashboard-header p,
+  .sales-page-heading p,
+  .expenses-header p,
+  .products-page-heading p,
+  .inventory-header p,
+  .staff-header p,
+  .orders-header p,
+  .reports-hero p,
+  .accounting-header p,
+  .activity-header p,
+  .profile-header p,
+  .billing-heading p,
+  .platform-header p
+) {
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+.app-content :is(
+  .dashboard-header-actions,
+  .cashier-dashboard-header-actions,
+  .sales-page-heading-actions,
+  .products-heading-actions,
+  .reports-hero-actions,
+  .billing-heading > aside,
+  .platform-header > button
+) {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Dashboard */
+.app-content .dashboard-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .dashboard-page :is(.dashboard-summary-section, .dashboard-quick-actions, .dashboard-section, .dashboard-links-section) {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .summary-cards,
+.app-content .dashboard-action-grid,
+.app-content .dashboard-order-counts,
+.app-content .cashier-dashboard-cards,
+.app-content .cashier-order-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .dashboard-action-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.app-content .dashboard-action-card {
+  min-height: 92px;
+  align-items: center;
+}
+
+.app-content .dashboard-section {
+  min-width: 0;
+}
+
+.app-content .dashboard-page .dashboard-orders-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+}
+
+.app-content .dashboard-orders-section .section-heading,
+.app-content .dashboard-orders-section .dashboard-order-counts {
+  grid-column: 1 / -1;
+}
+
+/* Cashier dashboard */
+.app-content .cashier-dashboard {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .cashier-dashboard-section {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .cashier-dashboard-section-heading,
+.app-content .cashier-dashboard-section-heading > div {
+  min-width: 0;
+}
+
+.app-content .cashier-dashboard-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Sales / POS */
+.app-content .sales-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.78fr);
+  gap: var(--section-gap);
+  align-items: start;
+  max-width: 1580px;
+  padding: 0;
+}
+
+.app-content .sales-page-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.app-content .sales-steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.app-content .sales-grid-panel,
+.app-content .cart-panel {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .cart-panel {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+}
+
+.app-content .sales-view-controls {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.app-content .sales-category-scroll-shell {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-content .quick-sell-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.app-content .payment-method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Expenses */
+.app-content .expenses-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .expenses-header,
+.app-content .expenses-summary {
+  margin-bottom: 0;
+}
+
+.app-content .expenses-content {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.65fr);
+  gap: var(--section-gap);
+  align-items: start;
+}
+
+.app-content .expenses-form-panel {
+  position: sticky;
+  top: 92px;
+}
+
+.app-content .expenses-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .expenses-form label:nth-child(3),
+.app-content .expenses-form button {
+  grid-column: 1 / -1;
+}
+
+/* Products */
+.app-content .products-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .products-page-heading {
+  margin-bottom: 0;
+}
+
+.app-content .new-product-form,
+.app-content .csv-import-panel,
+.app-content .inventory-section {
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.app-content .new-product-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-content .new-product-fields .product-description-field,
+.app-content .new-product-fields .product-public-toggle,
+.app-content .new-product-fields .product-field:first-child,
+.app-content .new-product-fields .product-field:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.app-content .new-product-variant-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.5fr) repeat(4, minmax(110px, 0.8fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.app-content .inventory-toolbar,
+.app-content .inventory-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.app-content .product-list {
+  display: grid;
+  gap: 12px;
+}
+
+.app-content .product-card {
+  border-radius: 14px;
+}
+
+/* Inventory */
+.app-content .inventory-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .inventory-header,
+.app-content .inventory-panel {
+  margin-bottom: 0;
+}
+
+.app-content .inventory-panel {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .inventory-panel-header,
+.app-content .inventory-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.app-content .inventory-tabs {
+  justify-content: flex-start;
+}
+
+/* Staff */
+.app-content .staff-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .staff-header,
+.app-content .staff-metrics,
+.app-content .staff-create-card,
+.app-content .staff-list-card {
+  margin-bottom: 0;
+}
+
+.app-content .staff-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .staff-create-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.7fr) minmax(0, 1.3fr);
+  gap: 24px;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .new-staff-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.app-content .new-staff-form button {
+  grid-column: 1 / -1;
+}
+
+/* Customers */
+.app-content .customers-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .customers-header,
+.app-content .customers-panel {
+  margin-bottom: 0;
+}
+
+.app-content .customers-create-panel,
+.app-content .customers-edit-panel {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .customers-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.app-content .customers-form > label:nth-child(4),
+.app-content .customers-form-actions,
+.app-content .customers-form button[type="submit"] {
+  grid-column: 1 / -1;
+}
+
+.app-content .customers-list-panel {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .followups-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Orders */
+.app-content .orders-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .orders-header,
+.app-content .orders-summary,
+.app-content .orders-filters,
+.app-content .orders-list {
+  margin-bottom: 0;
+}
+
+.app-content .orders-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app-content .orders-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(180px, 0.7fr));
+  gap: 14px;
+  align-items: end;
+  padding: 18px;
+}
+
+.app-content .orders-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .order-card {
+  min-width: 0;
+}
+
+/* Sales history and cash sessions */
+.app-content .sales-history-page,
+.app-content .cash-sessions-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .history-filters,
+.app-content .cash-sessions-page > select {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-content .cash-deposit-panel {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .cash-deposit-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+/* Reports */
+.app-content .reports-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .reports-hero,
+.app-content .report-controls,
+.app-content .management-insights,
+.app-content .profit-status,
+.app-content .period-comparison,
+.app-content .report-actions-panel,
+.app-content .reports-grid,
+.app-content .report-shortcuts {
+  margin-bottom: 0;
+}
+
+.app-content .report-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(280px, 1fr);
+  gap: 16px;
+  align-items: end;
+  padding: 18px;
+}
+
+.app-content .management-insights-columns,
+.app-content .reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.app-content .summary-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-content .report-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Accounting */
+.app-content .accounting-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .accounting-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.app-content .accounting-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .accounting-recon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .accounting-date-form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Activity */
+.app-content .activity-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .activity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.app-content .activity-list {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+/* Profile */
+.app-content .profile-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .profile-container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.app-content .profile-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--section-gap);
+}
+
+.app-content .profile-card {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-content .profile-field.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Billing */
+.app-content .billing-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .billing-heading,
+.app-content .billing-core-promise,
+.app-content .billing-current-card,
+.app-content .billing-plans-section {
+  margin-bottom: 0;
+}
+
+.app-content .billing-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.app-content .billing-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Platform */
+.app-content .platform-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.app-content .platform-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-content .platform-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-content .platform-panel {
+  padding: clamp(18px, 2vw, 26px);
+}
+
+/* Sync issues */
+.app-content .sync-issues-page {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.app-content .sync-issues-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Authentication and public pages */
+.login-page,
+.signup-page,
+.platform-login-page,
+.public-shop,
+.order-tracking-page {
+  min-height: 100svh;
+}
+
+.login-page .login-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: auto;
+}
+
+.signup-page .signup-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.signup-page .signup-form-panel {
+  min-width: 0;
+}
+
+.signup-page .signup-form-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.signup-page .signup-form-section .form-section-heading {
+  grid-column: 1 / -1;
+}
+
+.public-shop .public-shop-shell,
+.public-shop .public-shop-toolbar,
+.public-shop .public-category-section,
+.public-shop .public-results-row,
+.public-shop .public-product-grid,
+.public-shop .public-shop-empty {
+  width: min(1320px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.public-shop .public-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.public-shop .public-category-section {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.public-shop .public-shop-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.order-tracking-page .tracking-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 18px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .app-content .summary-cards,
+  .app-content .dashboard-action-grid,
+  .app-content .dashboard-order-counts,
+  .app-content .cashier-dashboard-cards,
+  .app-content .cashier-order-counts,
+  .app-content .platform-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-content .sales-page {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .app-content .expenses-content,
+  .app-content .staff-create-card {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .expenses-form-panel,
+  .app-content .cart-panel {
+    position: static;
+    max-height: none;
+  }
+
+  .app-content .orders-list,
+  .app-content .followups-list,
+  .app-content .sync-issues-list {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .billing-plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .public-shop .public-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  :root {
+    --page-pad: 12px;
+  }
+
+  .app-content .app-page-transition {
+    padding: 12px;
+  }
+
+  .app-content :is(
+    .dashboard-header,
+    .cashier-dashboard-header,
+    .sales-page-heading,
+    .expenses-header,
+    .products-page-heading,
+    .inventory-header,
+    .staff-header,
+    .orders-header,
+    .page-title-row,
+    .reports-hero,
+    .accounting-header,
+    .activity-header,
+    .profile-header,
+    .billing-heading,
+    .platform-header
+  ) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .app-content :is(
+    .dashboard-header-actions,
+    .cashier-dashboard-header-actions,
+    .sales-page-heading-actions,
+    .products-heading-actions,
+    .reports-hero-actions,
+    .billing-heading > aside
+  ) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .app-content .summary-cards,
+  .app-content .dashboard-action-grid,
+  .app-content .dashboard-order-counts,
+  .app-content .cashier-dashboard-cards,
+  .app-content .cashier-order-counts,
+  .app-content .staff-metrics,
+  .app-content .accounting-kpi-grid,
+  .app-content .platform-metrics,
+  .app-content .billing-plan-grid,
+  .app-content .platform-plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .sales-page {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .sales-page-heading,
+  .app-content .sales-steps {
+    grid-column: 1;
+  }
+
+  .app-content .sales-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .sales-step-hint,
+  .app-content .sales-step-arrow {
+    display: none;
+  }
+
+  .app-content .sales-view-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .quick-sell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-content .payment-method-options {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .expenses-form,
+  .app-content .new-product-fields,
+  .app-content .new-staff-form,
+  .app-content .customers-form,
+  .app-content .cash-deposit-form,
+  .app-content .form-grid,
+  .app-content .signup-page .signup-form-section {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .expenses-form label,
+  .app-content .expenses-form button,
+  .app-content .new-staff-form button,
+  .app-content .customers-form > *,
+  .app-content .profile-field.full-width {
+    grid-column: 1;
+  }
+
+  .app-content .new-product-variant-row {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .orders-filters,
+  .app-content .report-controls,
+  .app-content .accounting-recon-grid,
+  .app-content .management-insights-columns,
+  .app-content .reports-grid,
+  .app-content .report-shortcuts,
+  .app-content .profile-overview,
+  .app-content .billing-section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .orders-filters,
+  .app-content .report-controls {
+    display: grid;
+  }
+
+  .app-content .orders-list {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .accounting-tabs {
+    padding: 6px;
+  }
+
+  .app-content .accounting-tabs button {
+    flex: 0 0 auto;
+  }
+
+  .login-page .login-shell {
+    width: calc(100% - 20px);
+  }
+
+  .signup-page .signup-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-page .signup-intro {
+    padding: 24px;
+  }
+
+  .public-shop .public-shop-shell,
+  .public-shop .public-shop-toolbar,
+  .public-shop .public-category-section,
+  .public-shop .public-results-row,
+  .public-shop .public-product-grid,
+  .public-shop .public-shop-empty {
+    width: calc(100% - 24px);
+  }
+
+  .public-shop .public-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .public-shop .public-category-section {
+    grid-template-columns: 1fr;
+  }
+
+  .order-tracking-page .tracking-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-content .quick-sell-grid,
+  .public-shop .public-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-content .dashboard-page .dashboard-orders-section {
+    display: block;
+  }
+}
