@@ -1,3 +1,4 @@
+import axios from "axios";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../db", () => ({ clearCatalog: vi.fn() }));
@@ -26,6 +27,7 @@ async function captureRequestConfig(client, url) {
 describe("API auth headers", () => {
   afterEach(() => {
     localStorage.clear();
+    vi.useRealTimers();
     api.defaults.adapter = originalAdapters.api;
     platformApi.defaults.adapter = originalAdapters.platformApi;
   });
@@ -44,5 +46,81 @@ describe("API auth headers", () => {
     const config = await captureRequestConfig(platformApi, "/platform/overview");
 
     expect(config.headers.Authorization).toBe("Bearer platform-token");
+  });
+
+  it("retries a login request after a cold-start network error", async () => {
+    vi.useFakeTimers();
+    const adapter = vi.fn()
+      .mockImplementationOnce(async (config) => {
+        throw new axios.AxiosError(
+          "Network Error",
+          "ERR_NETWORK",
+          config,
+          {},
+          undefined,
+        );
+      })
+      .mockResolvedValueOnce({
+        data: { access_token: "token" },
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config: {},
+      });
+    api.defaults.adapter = adapter;
+
+    const request = api.post("/auth/login", new URLSearchParams());
+    await vi.advanceTimersByTimeAsync(1000);
+    await request;
+
+    expect(adapter).toHaveBeenCalledTimes(2);
+  });
+
+  it("honors a server Retry-After delay", async () => {
+    vi.useFakeTimers();
+    const adapter = vi.fn()
+      .mockImplementationOnce(async (config) => {
+        throw new axios.AxiosError(
+          "Service Unavailable",
+          "ERR_BAD_RESPONSE",
+          config,
+          {},
+          {
+            data: {},
+            status: 503,
+            statusText: "Service Unavailable",
+            headers: { "retry-after": "2" },
+            config,
+          },
+        );
+      })
+      .mockResolvedValueOnce({
+        data: {},
+        status: 200,
+        statusText: "OK",
+        headers: {},
+        config: {},
+      });
+    api.defaults.adapter = adapter;
+
+    const request = api.get("/dashboard/summary");
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(adapter).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    await request;
+
+    expect(adapter).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not retry mutating requests other than login", async () => {
+    const adapter = vi.fn().mockRejectedValue(
+      new axios.AxiosError("Network Error", "ERR_NETWORK", undefined, {}, undefined),
+    );
+    api.defaults.adapter = adapter;
+
+    await expect(api.post("/sales", {})).rejects.toMatchObject({
+      code: "ERR_NETWORK",
+    });
+    expect(adapter).toHaveBeenCalledTimes(1);
   });
 });

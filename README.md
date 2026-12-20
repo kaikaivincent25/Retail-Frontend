@@ -9,6 +9,14 @@ For local development, copy `.env.example` to `.env.local`, set `VITE_API_URL`
 to the backend URL (normally `http://127.0.0.1:8000`), install dependencies
 with `npm ci`, then run `npm run dev`.
 
+The frontend retries temporary GET and login failures. Its retry policy can be
+tuned for the backend tier with `VITE_API_RETRY_MAX_RETRIES`,
+`VITE_API_RETRY_BASE_DELAY_MS`, and `VITE_API_RETRY_MAX_DELAY_MS`. The defaults
+allow a free-tier server to wake from a cold start. A paid tier with a
+consistently available server can use fewer retries, or set
+`VITE_API_RETRY_MAX_RETRIES=0` to disable retries. These values are build-time
+Vite settings, so redeploy the frontend after changing them.
+
 Run `npm run lint` and `npm run build` to check the frontend. Do not place
 credentials or other secrets in `VITE_*` variables; Vite includes them in the
 browser bundle.
