@@ -1,0 +1,404 @@
+/* Shared, frontend-only UI refinements applied across the retail workspace. */
+
+:root {
+  --ui-radius: 16px;
+  --ui-shadow: 0 10px 28px rgba(20, 43, 69, 0.07);
+  --ui-shadow-soft: 0 4px 14px rgba(20, 43, 69, 0.06);
+  --ui-focus: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+.app-content {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.045), transparent 28%),
+    var(--canvas);
+}
+
+.app-content .app-page-transition {
+  padding-bottom: 48px;
+}
+
+.app-content :is(
+  .dashboard-page,
+  .cashier-dashboard,
+  .sales-page,
+  .expenses-page,
+  .products-page,
+  .inventory-page,
+  .staff-page,
+  .customers-page,
+  .orders-page,
+  .sales-history-page,
+  .cash-sessions-page,
+  .reports-page,
+  .accounting-page,
+  .activity-page,
+  .profile-page,
+  .billing-page,
+  .sync-issues-page
+) {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.app-content :is(
+  .dashboard-header,
+  .cashier-dashboard-header,
+  .sales-page-heading,
+  .expenses-header,
+  .products-page-heading,
+  .inventory-header,
+  .staff-header,
+  .customers-header,
+  .orders-header,
+  .page-title-row,
+  .reports-hero,
+  .accounting-header,
+  .activity-header,
+  .profile-header,
+  .billing-heading
+) {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--ui-radius);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.app-content :is(
+  .dashboard-summary-section,
+  .dashboard-section,
+  .dashboard-quick-actions,
+  .dashboard-links-section,
+  .cashier-dashboard-section,
+  .expenses-form-panel,
+  .expenses-list-panel,
+  .inventory-panel,
+  .staff-create-card,
+  .staff-list-card,
+  .customers-panel,
+  .orders-filters,
+  .orders-list,
+  .accounting-card,
+  .activity-list,
+  .profile-card,
+  .billing-core-promise,
+  .billing-current-card,
+  .billing-plans-section,
+  .report-controls,
+  .management-insights,
+  .profit-status,
+  .period-comparison,
+  .report-actions-panel,
+  .reports-grid,
+  .report-shortcuts
+) {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--ui-radius);
+  background: var(--surface);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.app-content :is(.summary-card, .accounting-kpi-card, .cashier-dashboard-card, .staff-metric-card) {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow-soft);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), border-color var(--motion-fast);
+}
+
+.app-content :is(.summary-card, .accounting-kpi-card, .cashier-dashboard-card, .staff-metric-card):hover {
+  transform: translateY(-2px);
+  border-color: var(--neutral-300);
+  box-shadow: var(--ui-shadow);
+}
+
+.app-content :is(
+  button,
+  .primary-button,
+  .secondary-button,
+  .billing-plan-button,
+  .billing-trial-button,
+  .billing-cancel-button
+) {
+  border-radius: 10px;
+}
+
+.app-content button:not(:disabled):focus-visible,
+.app-content a:focus-visible,
+.app-content input:focus-visible,
+.app-content select:focus-visible,
+.app-content textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus);
+}
+
+.app-content :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  border-radius: 10px;
+}
+
+.app-content :is(.form-error, .customers-message.is-error, .expenses-message.is-error, .orders-error, .accounting-error-banner) {
+  border: 1px solid var(--color-danger-border);
+  border-radius: 12px;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.app-content :is(.product-success, .customers-message.is-success, .expenses-message.is-success, .billing-success) {
+  border: 1px solid var(--color-success-border);
+  border-radius: 12px;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.app-content :is(.status-badge, .customer-lead-stage, .customers-status, .staff-status, .cashier-status, .cashier-reconciliation) {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.app-content :is(.table-container, .inventory-table-container, .customers-table-wrap, .expenses-table-wrap, .accounting-table-wrap, .reports-daily-table-wrap, .reports-products-table-wrap, .platform-table-wrap) {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  overflow-x: auto;
+  background: var(--surface);
+}
+
+.app-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-content table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-inset);
+}
+
+.app-content table tbody tr {
+  transition: background var(--motion-fast);
+}
+
+.app-content table tbody tr:hover {
+  background: rgba(15, 118, 110, 0.035);
+}
+
+.app-content :is(.modal-card, .product-details-editor, .price-editor-dialog, .quick-customer-modal, .delete-dialog, .customer-ledger-modal, .sales-help-card, .sale-complete-card) {
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow-pop);
+}
+
+.app-content :is(.modal-overlay, .price-editor-backdrop, .customer-modal-backdrop, .quick-customer-modal-backdrop, .delete-dialog-backdrop, .sales-help-overlay, .sale-complete-overlay) {
+  backdrop-filter: blur(6px);
+}
+
+.app-content .pagination {
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.app-content .empty-hint,
+.app-content :is(.customers-empty, .expenses-empty, .orders-empty, .staff-empty-state, .inventory-empty) {
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-inset);
+}
+
+.app-content :is(.sales-grid-panel, .cart-panel) {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.app-content .quick-sell-tile {
+  border-radius: 14px;
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.app-content .quick-sell-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--ui-shadow);
+}
+
+.app-content .cart-panel {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.app-content .complete-sale-button {
+  min-height: 52px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.public-shop :is(.public-product-card, .public-checkout, .public-product-dialog) {
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow);
+}
+
+.public-shop .public-cart {
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+}
+
+.app-content .platform-page {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.app-content .platform-panel {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--ui-radius);
+  background: var(--surface);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+.login-page,
+.signup-page,
+.platform-login-page,
+.public-shop,
+.order-tracking-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(15, 118, 110, 0.08), transparent 30%),
+    var(--canvas);
+}
+
+.login-page :is(.login-form-container, .signup-card),
+.signup-page .signup-card,
+.platform-login-page .platform-login-card,
+.order-tracking-page .order-tracking-shell {
+  border-radius: 18px;
+}
+
+.login-page input,
+.signup-page input,
+.signup-page select,
+.platform-login-page input,
+.order-tracking-page input {
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .app-content .app-page-transition {
+    padding: 16px 14px 40px;
+  }
+
+  .app-content :is(
+    .dashboard-header,
+    .cashier-dashboard-header,
+    .sales-page-heading,
+    .expenses-header,
+    .products-page-heading,
+    .inventory-header,
+    .staff-header,
+    .orders-header,
+    .reports-hero,
+    .accounting-header,
+    .activity-header,
+    .profile-header,
+    .billing-heading
+  ) {
+    border-radius: 14px;
+  }
+
+  .app-content .cart-panel {
+    position: static;
+  }
+
+  .app-content :is(.sales-grid-panel, .cart-panel) {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 650px) {
+  .app-content .app-page-transition {
+    padding-inline: 10px;
+  }
+
+  .app-content :is(
+    .dashboard-summary-section,
+    .dashboard-section,
+    .dashboard-quick-actions,
+    .dashboard-links-section,
+    .cashier-dashboard-section,
+    .expenses-form-panel,
+    .expenses-list-panel,
+    .inventory-panel,
+    .staff-create-card,
+    .staff-list-card,
+    .customers-panel,
+    .orders-filters,
+    .accounting-card,
+    .activity-list,
+    .profile-card,
+    .billing-core-promise,
+    .billing-current-card,
+    .billing-plans-section,
+    .report-controls,
+    .management-insights,
+    .profit-status,
+    .period-comparison,
+    .report-actions-panel,
+    .reports-grid,
+    .report-shortcuts
+  ) {
+    border-radius: 14px;
+  }
+
+  .app-content table thead {
+    display: none;
+  }
+
+  .app-content table,
+  .app-content table tbody,
+  .app-content table tr,
+  .app-content table td {
+    display: block;
+    width: 100%;
+  }
+
+  .app-content table tr {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .app-content table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .app-content .pagination {
+    position: sticky;
+    bottom: 10px;
+    z-index: 5;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .public-shop .public-cart {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .login-page,
+  .signup-page {
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content :is(.summary-card, .accounting-kpi-card, .cashier-dashboard-card, .staff-metric-card, .quick-sell-tile) {
+    transition: none;
+  }
+}
