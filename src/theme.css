@@ -638,6 +638,401 @@ body,
   }
 }
 
+/* =========================================================
+   POS THEME — modern high-contrast retail workspace
+   Deep slate navigation, warm neutral canvas, emerald action color.
+   ========================================================= */
+
+:root {
+  --color-primary: #087f73;
+  --color-primary-hover: #06675f;
+  --color-primary-soft: #dff4ef;
+  --brand: var(--color-primary);
+  --brand-strong: var(--color-primary-hover);
+  --brand-soft: var(--color-primary-soft);
+
+  --color-navy-900: #101827;
+  --color-navy-800: #182534;
+  --color-navy-700: #25384a;
+  --navy: var(--color-navy-800);
+  --ink: #22313f;
+  --muted: #657582;
+
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-inset: #f1f4f3;
+  --surface-deep: #e6ebe8;
+  --canvas: #f5f6f4;
+  --line: #dce2df;
+  --line-soft: #e8ecea;
+  --line-strong: #cbd5d1;
+
+  --color-success: #15855f;
+  --color-success-bg: #e8f6ef;
+  --color-success-border: #b9dfcc;
+  --color-success-text: #0d6043;
+  --color-warning: #b06b00;
+  --color-warning-bg: #fff3d6;
+  --color-warning-border: #efd49a;
+  --color-warning-text: #79500b;
+  --color-danger: #c93b45;
+  --color-danger-bg: #fff0f1;
+  --color-danger-border: #efbdc1;
+  --color-danger-text: #962631;
+  --color-info: #2467a9;
+  --color-info-bg: #eaf4ff;
+  --color-info-border: #bdd8f3;
+  --color-info-text: #1c507f;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-card: 0 8px 24px rgba(16, 24, 39, 0.055);
+  --shadow-pop: 0 22px 48px rgba(16, 24, 39, 0.18);
+  --focus-ring: #087f73;
+}
+
+html,
+body,
+#root,
+.app-layout,
+.app-content {
+  background: var(--canvas) !important;
+}
+
+.app-content {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(8, 127, 115, 0.055), transparent 26%),
+    var(--canvas) !important;
+}
+
+.app-content :is(
+  .dashboard-page,
+  .cashier-dashboard,
+  .sales-page,
+  .expenses-page,
+  .products-page,
+  .inventory-page,
+  .staff-page,
+  .customers-page,
+  .orders-page,
+  .sales-history-page,
+  .cash-sessions-page,
+  .reports-page,
+  .accounting-page,
+  .activity-page,
+  .profile-page,
+  .billing-page,
+  .sync-issues-page
+) {
+  color: var(--ink);
+}
+
+.app-content :is(
+  .dashboard-header,
+  .cashier-dashboard-header,
+  .sales-page-heading,
+  .expenses-header,
+  .products-page-heading,
+  .inventory-header,
+  .staff-header,
+  .customers-header,
+  .orders-header,
+  .page-title-row,
+  .reports-hero,
+  .accounting-header,
+  .activity-header,
+  .profile-header,
+  .billing-heading
+) {
+  border: 1px solid var(--line) !important;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.98), rgba(246, 249, 247, 0.98)) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.app-content :is(
+  .summary-card,
+  .accounting-kpi-card,
+  .cashier-dashboard-card,
+  .staff-metric-card,
+  .dashboard-section,
+  .dashboard-summary-section,
+  .dashboard-quick-actions,
+  .dashboard-links-section,
+  .cashier-dashboard-section,
+  .expenses-form-panel,
+  .expenses-list-panel,
+  .inventory-panel,
+  .staff-create-card,
+  .staff-list-card,
+  .customers-panel,
+  .orders-filters,
+  .accounting-card,
+  .activity-list,
+  .profile-card,
+  .billing-core-promise,
+  .billing-current-card,
+  .billing-plans-section,
+  .report-controls,
+  .management-insights,
+  .profit-status,
+  .period-comparison,
+  .report-actions-panel,
+  .reports-grid,
+  .report-shortcuts
+) {
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.app-content :is(.summary-card, .accounting-kpi-card, .cashier-dashboard-card, .staff-metric-card) {
+  border-top: 3px solid var(--line) !important;
+}
+
+.app-content :is(.sales-card, .highlight-card, .cashier-net-sales-card) {
+  border-top-color: var(--brand) !important;
+}
+
+.app-content :is(.credit-sales-card, .expense-card, .is-danger) {
+  border-top-color: var(--color-warning) !important;
+}
+
+.app-content :is(.profit-card, .success) {
+  border-top-color: var(--color-success) !important;
+}
+
+.app-content :is(.primary-button, .btn-primary, .button-primary, [data-variant="primary"]) {
+  border-color: var(--brand) !important;
+  background: var(--brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 12px rgba(8, 127, 115, 0.18) !important;
+}
+
+.app-content :is(.primary-button, .btn-primary, .button-primary, [data-variant="primary"]):hover {
+  border-color: var(--brand-strong) !important;
+  background: var(--brand-strong) !important;
+  transform: translateY(-1px);
+}
+
+.app-content :is(.secondary-button, .btn-secondary, .button-secondary, [data-variant="secondary"]) {
+  border-color: var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+.app-content :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  border-color: var(--line-strong) !important;
+  background: #fbfcfb !important;
+  color: var(--ink) !important;
+}
+
+.app-content :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(8, 127, 115, 0.14) !important;
+}
+
+.app-content table th {
+  background: #edf2f0 !important;
+  color: #52636f !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.app-content table tbody tr:hover {
+  background: rgba(8, 127, 115, 0.045) !important;
+}
+
+.app-content :is(.status-badge, .customer-lead-stage, .customers-status, .staff-status, .cashier-status, .cashier-reconciliation) {
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+
+.sidebar.sidebar--modern {
+  background: linear-gradient(180deg, #101827 0%, #15202d 100%) !important;
+  border-right-color: #253746 !important;
+  box-shadow: 8px 0 24px rgba(16, 24, 39, 0.12) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand {
+  border-bottom-color: #2c3b48 !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand-logo {
+  background: linear-gradient(145deg, #11a393, #087f73) !important;
+  box-shadow: 0 8px 18px rgba(8, 127, 115, 0.28) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link {
+  color: #b7c3ce !important;
+  border: 1px solid transparent;
+}
+
+.sidebar.sidebar--modern .sidebar-link:hover {
+  background: #22313f !important;
+  color: #ffffff !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active {
+  border-color: rgba(76, 201, 180, 0.24) !important;
+  background: #173c40 !important;
+  color: #ffffff !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active .sidebar-link-icon {
+  color: #63dbc7 !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active::before,
+.sidebar.sidebar--modern .sidebar-link.active .sidebar-active-indicator {
+  background: #35c8b2 !important;
+}
+
+.workspace-navigation {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom-color: var(--line) !important;
+  box-shadow: 0 4px 16px rgba(16, 24, 39, 0.055) !important;
+  backdrop-filter: blur(12px);
+}
+
+.workspace-navigation-link.active {
+  border-color: #b7ded7 !important;
+  background: var(--brand-soft) !important;
+  color: var(--brand-strong) !important;
+}
+
+.workspace-navigation-link.active::after {
+  background: var(--brand) !important;
+}
+
+/* POS checkout surfaces */
+.sales-page {
+  --sales-green: var(--brand);
+  --sales-green-dark: var(--brand-strong);
+  --sales-green-soft: var(--brand-soft);
+  --sales-ink: var(--ink);
+  --sales-muted: var(--muted);
+  --sales-border: var(--line);
+  --sales-surface: var(--surface);
+  --sales-background: var(--canvas);
+  --sales-accent-shadow: rgba(8, 127, 115, 0.16);
+  background: transparent !important;
+}
+
+.sales-page .sales-grid-panel,
+.sales-page .cart-panel {
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.sales-page .quick-sell-tile {
+  border-color: var(--line) !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(16, 24, 39, 0.045) !important;
+}
+
+.sales-page .quick-sell-tile:hover:not(:disabled) {
+  border-color: #78c6bc !important;
+  background: #f7fcfb !important;
+  box-shadow: 0 8px 18px rgba(8, 127, 115, 0.11) !important;
+}
+
+.sales-page .quick-sell-tile:hover::before {
+  background: var(--brand) !important;
+}
+
+.sales-page .payment-method-card.active {
+  border-color: var(--brand) !important;
+  background: var(--brand-soft) !important;
+  box-shadow: 0 0 0 2px rgba(8, 127, 115, 0.11) !important;
+}
+
+.sales-page .cart-total-row {
+  background: linear-gradient(135deg, #eaf8f5, #f7fcfb) !important;
+  border-color: #bee2da !important;
+}
+
+.sales-page .complete-sale-button {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 8px 18px rgba(8, 127, 115, 0.22) !important;
+}
+
+.sales-page .complete-sale-button:hover:not(:disabled) {
+  background: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
+}
+
+/* Authentication and public storefront */
+.login-page,
+.signup-page,
+.platform-login-page,
+.public-shop,
+.order-tracking-page {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(8, 127, 115, 0.08), transparent 28%),
+    var(--canvas) !important;
+}
+
+.login-page .login-brand-panel,
+.signup-page .signup-intro {
+  background:
+    linear-gradient(145deg, rgba(16, 24, 39, 0.98), rgba(8, 127, 115, 0.93)),
+    url("./assets/W5.jpg") center / cover !important;
+}
+
+.login-page .login-shell,
+.signup-page .signup-card,
+.platform-login-page .platform-login-card {
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+.public-shop .public-product-card,
+.public-shop .public-checkout,
+.public-shop .public-product-dialog {
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.public-shop .public-cart {
+  background: #101827 !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+@media (max-width: 650px) {
+  .sidebar.sidebar--modern,
+  .sidebar.sidebar--modern.is-collapsed {
+    background: #101827 !important;
+  }
+
+  .app-content :is(
+    .dashboard-header,
+    .cashier-dashboard-header,
+    .sales-page-heading,
+    .expenses-header,
+    .products-page-heading,
+    .inventory-header,
+    .staff-header,
+    .orders-header,
+    .reports-hero,
+    .accounting-header,
+    .activity-header,
+    .profile-header,
+    .billing-heading
+  ) {
+    border-radius: 14px;
+  }
+}
+
 :root[data-theme="dark"] .app-content table thead,
 :root[data-theme="dark"] .app-content table th,
 :root[data-theme="dark"] .app-content .top-products-table thead,
