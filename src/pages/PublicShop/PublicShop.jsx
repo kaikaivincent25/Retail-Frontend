@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   createPublicOrder,
@@ -95,18 +95,38 @@ export default function PublicShop() {
   const [paymentError, setPaymentError] = useState("");
   const [checkingOrder, setCheckingOrder] = useState(false);
   const [trackingLinkMessage, setTrackingLinkMessage] = useState("");
+  const orderIdempotencyKey = useRef(null);
+  const dialogRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
   const [checkout, setCheckout] = useState({ customer_name: "", customer_phone: "", fulfilment: "delivery", payment_method: "pay_on_delivery", delivery_address: "", estate: "", landmark: "", delivery_instructions: "", preferred_delivery_time: "" });
 
   useEffect(() => {
     if (!checkoutOpen && !cancelConfirmOpen && !selectedProduct) return undefined;
+    previouslyFocusedRef.current = document.activeElement;
+    requestAnimationFrame(() => dialogRef.current?.querySelector("button, input, select, textarea")?.focus());
     function handleEscape(event) {
       if (event.key !== "Escape") return;
       if (cancelConfirmOpen) setCancelConfirmOpen(false);
       else if (selectedProduct) setSelectedProduct(null);
       else if (!submitting) setCheckoutOpen(false);
     }
+    function trapFocus(event) {
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = [...dialogRef.current.querySelectorAll("button, input, select, textarea, [href], [tabindex]:not([tabindex='-1'])")]
+        .filter((element) => !element.disabled && element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", trapFocus);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("keydown", trapFocus);
+      previouslyFocusedRef.current?.focus?.();
+    };
   }, [cancelConfirmOpen, checkoutOpen, selectedProduct, submitting]);
 
   useEffect(() => {
@@ -185,6 +205,7 @@ export default function PublicShop() {
     setSubmitting(true); setError(""); setPaymentError("");
     setTrackingLinkMessage("");
     try {
+      if (!orderIdempotencyKey.current) orderIdempotencyKey.current = crypto.randomUUID();
       const created = await createPublicOrder(slug, {
         ...checkout,
         customer_name: checkout.customer_name.trim(),
@@ -195,8 +216,9 @@ export default function PublicShop() {
         delivery_instructions: checkout.delivery_instructions.trim() || null,
         preferred_delivery_time: checkout.preferred_delivery_time.trim() || null,
         items: cartItems.map((item) => ({ variant_id: item.variant.id, quantity: item.quantity })),
-      });
+      }, orderIdempotencyKey.current);
       setOrder(created); setCart({}); setCheckoutOpen(false);
+      orderIdempotencyKey.current = null;
       if (checkout.payment_method === "manual_mpesa") {
         try { setOrder(await initiatePublicMpesa(created.public_token)); }
         catch (err) { setPaymentError(getErrorMessage(err, "Your order was created, but the M-Pesa prompt could not be started.")); }
@@ -379,7 +401,7 @@ export default function PublicShop() {
       </section>
     </div>}
     {checkoutOpen && <div className="public-checkout-backdrop">
-      <form className="public-checkout" onSubmit={submitOrder} role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <form ref={dialogRef} className="public-checkout" onSubmit={submitOrder} role="dialog" aria-modal="true" aria-labelledby="checkout-title">
         <div className="public-checkout-top">
           <div className="checkout-heading">
             <span className="public-shop-kicker">SECURE CHECKOUT</span>

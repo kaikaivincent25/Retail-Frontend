@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import platformApi, { listPlatformUsers, updatePlatformUser } from "../../services/platformApi";
+import { useConfirm } from "../../context/ConfirmContext";
 import "./PlatformDashboard.css";
 
 const FEATURE_LABELS = {
@@ -18,6 +19,7 @@ const FEATURE_LABELS = {
 const PLAN_FEATURE_OPTIONS = Object.entries(FEATURE_LABELS);
 
 function PlatformDashboard() {
+  const confirm = useConfirm();
   const [overview, setOverview] = useState(null);
   const [shops, setShops] = useState([]);
   const [plans, setPlans] = useState([]);
@@ -153,7 +155,7 @@ function PlatformDashboard() {
   }
 
   async function updateUser(shop, member, changes) {
-    if (changes.is_active === false && !window.confirm(`Deactivate ${member.full_name}'s RIS access?`)) return;
+    if (changes.is_active === false && !(await confirm(`Deactivate ${member.full_name}'s RIS access?`, { title: "Deactivate access", confirmLabel: "Deactivate" }))) return;
     try {
       const updated = await updatePlatformUser(shop.id, member.id, changes);
       setShopUsers((current) => current.map((item) => item.id === updated.id ? updated : item));
@@ -162,7 +164,12 @@ function PlatformDashboard() {
     }
   }
 
-  function signOut() {
+  async function signOut() {
+    try {
+      await platformApi.post("/platform/auth/logout");
+    } catch (err) {
+      console.warn("Could not invalidate the platform session during logout.", err);
+    }
     localStorage.removeItem("platform_access_token");
     navigate("/platform/login", { replace: true });
   }

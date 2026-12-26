@@ -2321,3 +2321,21 @@
     grid-template-columns: 1fr;
   }
 }
+.reports-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reports-error button {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  padding: .55rem .9rem;
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

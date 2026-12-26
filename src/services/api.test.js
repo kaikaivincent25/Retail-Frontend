@@ -24,7 +24,7 @@ async function captureRequestConfig(client, url) {
   return adapter.mock.calls[0][0];
 }
 
-describe("API auth headers", () => {
+describe("API cookie authentication", () => {
   afterEach(() => {
     localStorage.clear();
     vi.useRealTimers();
@@ -32,20 +32,18 @@ describe("API auth headers", () => {
     platformApi.defaults.adapter = originalAdapters.platformApi;
   });
 
-  it("sends the stored shop token as a bearer token", async () => {
-    localStorage.setItem("retail_access_token", "shop-token");
-
+  it("relies on credentials for the HttpOnly shop cookie", async () => {
     const config = await captureRequestConfig(api, "/auth/me");
 
-    expect(config.headers.Authorization).toBe("Bearer shop-token");
+    expect(config.withCredentials).toBe(true);
+    expect(config.headers.Authorization).toBeUndefined();
   });
 
-  it("sends the stored platform token as a bearer token", async () => {
-    localStorage.setItem("platform_access_token", "platform-token");
-
+  it("relies on credentials for the HttpOnly platform cookie", async () => {
     const config = await captureRequestConfig(platformApi, "/platform/overview");
 
-    expect(config.headers.Authorization).toBe("Bearer platform-token");
+    expect(config.withCredentials).toBe(true);
+    expect(config.headers.Authorization).toBeUndefined();
   });
 
   it("retries a login request after a cold-start network error", async () => {

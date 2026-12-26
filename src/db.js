@@ -84,7 +84,16 @@ export async function getCatalogStatus() {
 
 export async function getCachedSession() {
   const entry = await db.settings.get('active-session')
-  return entry?.token === localStorage.getItem('retail_access_token') ? entry.session : null
+  return entry?.session_id === getLocalSessionId() ? entry.session : null
+}
+
+export function getLocalSessionId() {
+  let sessionId = localStorage.getItem('retail_session_id')
+  if (!sessionId) {
+    sessionId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`
+    localStorage.setItem('retail_session_id', sessionId)
+  }
+  return sessionId
 }
 
 export async function cacheSession(session) {
@@ -94,7 +103,7 @@ export async function cacheSession(session) {
   }
   await db.settings.put({
     key: 'active-session',
-    token: localStorage.getItem('retail_access_token'),
+    session_id: getLocalSessionId(),
     session,
   })
 }
@@ -114,4 +123,12 @@ export async function queueSale(payload, id = crypto.randomUUID()) {
 
 export function unsyncedCount() {
   return db.outbox.where('status').anyOf('pending', 'rejected').count()
+}
+
+export async function getSyncStatus() {
+  const status = await db.settings.get('sync-status')
+  return {
+    state: status?.state || 'unknown',
+    updatedAt: status?.updatedAt || null,
+  }
 }

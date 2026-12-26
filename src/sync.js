@@ -50,17 +50,31 @@ async function drain() {
   }
 }
 
+async function recordSyncStatus(state) {
+  await db.settings.put({ key: 'sync-status', state, updatedAt: Date.now() })
+}
+
 export async function syncOutbox() {
   if (!navigator.onLine) return
 
+  const run = async () => {
+    try {
+      await drain()
+      await recordSyncStatus('success')
+    } catch (error) {
+      await recordSyncStatus('failed')
+      throw error
+    }
+  }
+
   if (!navigator.locks) {
-    await drain()
+    await run()
     return
   }
 
   await navigator.locks.request('outbox-sync', { ifAvailable: true }, async (lock) => {
     if (!lock) return
-    await drain()
+    await run()
   })
 }
 

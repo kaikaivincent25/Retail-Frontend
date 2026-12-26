@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
+import { useConfirm } from "../../context/ConfirmContext";
 import "./Billing.css";
 
 const money = new Intl.NumberFormat("en-KE", {
@@ -46,6 +47,7 @@ function planFeatures(plan) {
 }
 
 function Billing() {
+  const confirm = useConfirm();
   const [billing, setBilling] = useState(null);
   const [plans, setPlans] = useState([]);
   const [error, setError] = useState("");
@@ -131,7 +133,7 @@ function Billing() {
     const confirmation = billing.status === "trialing"
       ? "Cancel your trial? Your Business features will remain available until the original trial end date. You can resume the trial before then, and payment will only be available after the trial ends."
       : "Move this shop to the Free plan? Sales, products, and inventory will remain available.";
-    if (!window.confirm(confirmation)) return;
+    if (!(await confirm(confirmation, { title: "Cancel subscription", confirmLabel: "Cancel plan" }))) return;
     setCanceling(true);
     setError("");
     try {

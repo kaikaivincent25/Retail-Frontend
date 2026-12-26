@@ -24,8 +24,10 @@ export const deactivateVariant = (variantId) => api.delete(`/variants/${variantI
 
 export const getPublicShop = (slug) =>
   api.get(`/public/shops/${encodeURIComponent(slug)}`).then((r) => r.data);
-export const createPublicOrder = (slug, data) =>
-  api.post(`/public/shops/${encodeURIComponent(slug)}/orders`, data).then((r) => r.data);
+export const createPublicOrder = (slug, data, idempotencyKey) =>
+  api.post(`/public/shops/${encodeURIComponent(slug)}/orders`, data, {
+    headers: idempotencyKey ? { "Idempotency-Key": idempotencyKey } : undefined,
+  }).then((r) => r.data);
 export const initiatePublicMpesa = (token) =>
   api.post(`/public/orders/${encodeURIComponent(token)}/mpesa`).then((r) => r.data);
 

@@ -43,7 +43,7 @@ describe("AuthProvider", () => {
     expect(localStorage.getItem("retail_user")).toBeNull();
   });
 
-  it("stores the user and resumes the outbox after login", async () => {
+  it("stores the user and resumes the outbox after cookie login", async () => {
     const user = { username: "demo-user", role: "cashier" };
     api.get.mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: user });
     api.post.mockResolvedValue({ data: { access_token: "demo-token" } });
@@ -53,12 +53,12 @@ describe("AuthProvider", () => {
     await act(async () => { loginButton.click(); });
 
     expect(screen.getByTestId("user")).toHaveTextContent("demo-user");
-    expect(localStorage.getItem("retail_access_token")).toBe("demo-token");
+    expect(localStorage.getItem("retail_access_token")).toBeNull();
     expect(JSON.parse(localStorage.getItem("retail_user"))).toEqual(user);
     expect(sync.syncOutbox).toHaveBeenCalled();
   });
 
-  it("stores the signup token before loading the new account", async () => {
+  it("loads the new account after cookie signup", async () => {
     const user = { username: "new-admin", role: "admin" };
     api.get.mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: user });
     api.post.mockResolvedValue({ data: { access_token: "signup-token" } });
@@ -67,7 +67,7 @@ describe("AuthProvider", () => {
     const signupButton = await view.findByText("signup");
     await act(async () => { signupButton.click(); });
 
-    expect(localStorage.getItem("retail_access_token")).toBe("signup-token");
+    expect(localStorage.getItem("retail_access_token")).toBeNull();
     expect(view.getByTestId("user")).toHaveTextContent("new-admin");
   });
 });

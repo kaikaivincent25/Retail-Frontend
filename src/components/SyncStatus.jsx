@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { db } from "../db";
+import { db, getSyncStatus } from "../db";
 import { syncOutbox } from "../sync";
 import { useLiveQuery } from "../hooks/useLiveQuery";
 import { useOnline } from "../hooks/useOnline";
@@ -21,6 +21,11 @@ export default function SyncStatus() {
   );
   const pending = useLiveQuery(countPending, 0);
   const rejected = useLiveQuery(countRejected, 0);
+  const syncStatus = useLiveQuery(getSyncStatus, { state: "unknown", updatedAt: null });
+
+  const lastSyncText = syncStatus.updatedAt
+    ? `Last sync ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(syncStatus.updatedAt)}`
+    : "Not synced yet";
 
   async function handleSync() {
     setSyncing(true);
@@ -56,9 +61,15 @@ export default function SyncStatus() {
     );
   }
 
+  if (online && syncStatus.state === "error" && rejected === 0) {
+    cls = "sync-bad";
+    text = "Sync needs attention";
+    action = <button type="button" onClick={handleSync} disabled={syncing}>{syncing ? "Retrying…" : "Retry sync"}</button>;
+  }
+
   return (
     <div className={`sync-badge ${cls}`} role="status" aria-live="polite">
-      <span>{text}</span>
+      <span>{text} · {lastSyncText}</span>
       {action}
     </div>
   );

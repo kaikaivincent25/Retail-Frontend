@@ -36,3 +36,28 @@
 @media (prefers-reduced-motion: reduce) {
   .route-loading-spinner { animation: none; }
 }
+.app-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(18, 43, 67, .48);
+}
+
+.app-confirm-dialog {
+  width: min(100%, 30rem);
+  max-width: 30rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line, #d7e1e8);
+  border-radius: 1rem;
+  background: var(--surface, #fff);
+  box-shadow: 0 1.5rem 4rem rgba(18, 43, 67, .25);
+}
+
+.app-confirm-dialog h2 { margin: 0 0 .5rem; }
+.app-confirm-dialog p { color: var(--muted, #5a6b78); line-height: 1.55; }
+.app-confirm-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
+.app-confirm-actions button { min-height: 2.75rem; padding: .65rem 1rem; border-radius: .65rem; border: 1px solid var(--line, #d7e1e8); background: #fff; cursor: pointer; }
+.app-confirm-actions .danger { border-color: #b42318; background: #b42318; color: #fff; }

@@ -16,10 +16,10 @@ function PlatformLogin() {
     setLoading(true);
     try {
       const form = new URLSearchParams({ username, password });
-      const response = await platformApi.post("/platform/auth/login", form, {
+      await platformApi.post("/platform/auth/login", form, {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
-      localStorage.setItem("platform_access_token", response.data.access_token);
+      localStorage.removeItem("platform_access_token");
       navigate("/platform");
     } catch (err) {
       setError(err.response?.data?.detail || "Platform sign-in failed.");

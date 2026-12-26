@@ -3,10 +3,12 @@ import { useLiveQuery } from "../hooks/useLiveQuery";
 import { db } from "../db";
 import { syncOutbox } from "../sync";
 import { useToast } from "../context/ToastContext";
+import { useConfirm } from "../context/ConfirmContext";
 import { extractErrorMessage } from "../services/errorHandling";
 import "./SyncIssues.css";
 
 export default function SyncIssues() {
+  const confirm = useConfirm();
   const getRejectedItems = useCallback(
     () => db.outbox.where("status").equals("rejected").sortBy("createdAt"),
     []
@@ -29,7 +31,7 @@ export default function SyncIssues() {
   }
 
   async function discard(id) {
-    if (!window.confirm("Discard this sale? It will NOT be recorded on the server.")) {
+    if (!(await confirm("Discard this sale? It will NOT be recorded on the server.", { title: "Discard queued sale", confirmLabel: "Discard sale" }))) {
       return;
     }
     try {

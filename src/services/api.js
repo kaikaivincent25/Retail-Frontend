@@ -76,18 +76,6 @@ function shouldRetryRequest(error) {
 }
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("retail_access_token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  const csrf = document.cookie
-    .split("; ")
-    .find((entry) => entry.startsWith("csrf_token="))
-    ?.split("=")[1];
-  if (csrf) {
-    config.headers["X-CSRF-Token"] = decodeURIComponent(csrf);
-  }
   return config;
 });
 

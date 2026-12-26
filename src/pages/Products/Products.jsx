@@ -9,6 +9,7 @@ import api from "../../services/api";
 import { getReceiptProfile } from "../../services/profileApi";
 import { toCents, fromCents, formatCurrency } from "../../utils/money";
 import ProductImagePicker from "../../components/ProductImagePicker";
+import { useConfirm } from "../../context/ConfirmContext";
 import "./Products.css";
 
 const UNITS = ["piece", "each", "pair", "set", "packet", "pack", "box", "case", "dozen", "bottle", "can", "sheet", "roll", "gram", "kg", "ml", "litre", "metre", "centimetre"];
@@ -217,6 +218,7 @@ function normalizeProduct(product) {
 }
 
 function Products() {
+  const confirm = useConfirm();
   const [products, setProducts] = useState([]);
   const [productFilter, setProductFilter] = useState("active");
   const [productSearch, setProductSearch] = useState("");
@@ -529,7 +531,7 @@ function Products() {
   }
 
   async function handleDeactivateProduct(id) {
-    if (!window.confirm("Deactivate this product? It will be hidden from the sales screen.")) return;
+    if (!(await confirm("Deactivate this product? It will be hidden from the sales screen.", { title: "Deactivate product", confirmLabel: "Deactivate" }))) return;
     setError("");
     try {
       await deactivateProduct(id);
@@ -706,7 +708,7 @@ function Products() {
   }
 
   async function handlePermanentlyDeleteProduct(product) {
-    if (!window.confirm(`Permanently delete "${product.name}"? This cannot be undone.`)) return;
+    if (!(await confirm(`Permanently delete "${product.name}"? This cannot be undone.`, { title: "Delete product permanently", confirmLabel: "Delete permanently" }))) return;
     setError("");
     try {
       await permanentlyDeleteProduct(product.id);
@@ -1439,6 +1441,7 @@ function Products() {
 }
 
 function VariantsPanel({ productId, variants, onChange }) {
+  const confirm = useConfirm();
   const [name, setName] = useState("");
   const [sku, setSku] = useState("");
   const [barcode, setBarcode] = useState("");
@@ -1509,7 +1512,7 @@ function VariantsPanel({ productId, variants, onChange }) {
   }
 
   async function handleDeactivateVariant(variantId) {
-    if (!window.confirm("Deactivate this variant?")) return;
+    if (!(await confirm("Deactivate this variant?", { title: "Deactivate variant", confirmLabel: "Deactivate" }))) return;
     await deactivateVariant(variantId);
     onChange();
   }

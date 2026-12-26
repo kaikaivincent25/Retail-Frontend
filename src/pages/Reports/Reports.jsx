@@ -60,6 +60,7 @@ function Reports() {
   const [planOptionsError, setPlanOptionsError] = useState("");
   const [shopProfile, setShopProfile] = useState(null);
   const [printError, setPrintError] = useState("");
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     getReceiptProfile()
@@ -112,7 +113,7 @@ function Reports() {
     return () => {
       isCurrentRequest = false;
     };
-  }, [startDate, endDate]);
+  }, [startDate, endDate, retryKey]);
 
   useEffect(() => {
     if (!planRestricted || restrictionType === "feature-paused") return undefined;
@@ -335,10 +336,15 @@ function Reports() {
         </div>
       </section>
 
-      {error && <div className="reports-error" role="alert">{error}</div>}
+      {error && (
+        <div className="reports-error" role="alert">
+          <span>{error}</span>
+          <button type="button" onClick={() => setRetryKey((key) => key + 1)}>Try again</button>
+        </div>
+      )}
 
       {loading && (
-        <div className="reports-status" role="status">
+        <div className="reports-status" role="status" aria-busy="true">
           <span className="reports-spinner" aria-hidden="true" />
           Updating your report…
         </div>

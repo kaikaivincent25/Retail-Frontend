@@ -15,6 +15,7 @@ import {
 } from "../../services/customersApi";
 import { extractErrorMessage } from "../../services/errorHandling";
 import { formatCurrency } from "../../utils/money";
+import { useConfirm } from "../../context/ConfirmContext";
 import "./Customers.css";
 
 const EMPTY_CUSTOMER = {
@@ -68,6 +69,7 @@ function getFollowUpTiming(followUp, now = new Date()) {
 }
 
 function Customers() {
+  const confirm = useConfirm();
   const { user } = useAuth();
   const canManage = user?.role === "admin" || user?.role === "manager";
   const [customers, setCustomers] = useState([]);
@@ -396,7 +398,7 @@ function Customers() {
 
   async function handleArchive(customer) {
     const action = customer.is_active ? "archive" : "reactivate";
-    if (!window.confirm(`Are you sure you want to ${action} ${customer.full_name}?`)) return;
+    if (!(await confirm(`Are you sure you want to ${action} ${customer.full_name}?`, { title: "Change customer status", confirmLabel: action }))) return;
     setError("");
     setSuccess("");
     try {

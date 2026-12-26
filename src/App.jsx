@@ -6,6 +6,7 @@ import {ToastProvider} from "./context/ToastContext";
 import "./App.css";
 import DevelopmentNotice from "./components/DevelopmentNotice/DevelopmentNotice";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { ConfirmProvider } from "./context/ConfirmContext";
 
 const LAZY_RELOAD_KEY = "retail-lazy-reload";
 
@@ -271,6 +272,7 @@ function RouteErrorBoundary({ children }) {
 function App() {
   return (
     <ToastProvider>
+      <ConfirmProvider>
       <AuthProvider>
         <BrowserRouter>
           <RouteErrorBoundary>
@@ -282,6 +284,7 @@ function App() {
           </RouteErrorBoundary>
         </BrowserRouter>
       </AuthProvider>
+      </ConfirmProvider>
     </ToastProvider>
   );
 }

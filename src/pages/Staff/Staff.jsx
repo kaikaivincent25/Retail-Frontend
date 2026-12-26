@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { listAllUsers, createUser, updateUser } from "../../services/usersApi";
 import { extractErrorMessage } from "../../services/errorHandling";
+import { useConfirm } from "../../context/ConfirmContext";
 import "./Staff.css";
 
 const ROLES = ["cashier", "manager", "admin"];
 
 function Staff() {
+  const confirm = useConfirm();
   const { user: currentUser } = useAuth();
   const [staff, setStaff] = useState([]);
 
@@ -45,7 +47,7 @@ function Staff() {
   async function handleToggleActive(member) {
     if (member.id === currentUser.id) return; // blocked server-side too, but skip the request
     const label = member.is_active ? "deactivate" : "reactivate";
-    if (!window.confirm(`Are you sure you want to ${label} ${member.full_name}?`)) return;
+    if (!(await confirm(`Are you sure you want to ${label} ${member.full_name}?`, { title: "Change staff access", confirmLabel: label }))) return;
     setError("");
     try {
       await updateUser(member.id, { is_active: !member.is_active });
