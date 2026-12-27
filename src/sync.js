@@ -1,5 +1,6 @@
 import { db } from './db'
 import api from './services/api'
+import { apiTimeoutMs } from './services/requestPolicy'
 
 const MAX_BACKOFF = 5 * 60 * 1000
 
@@ -23,7 +24,7 @@ async function drain() {
       await api.post(
         '/sales',
         { ...item.payload, client_id: item.id },
-        { timeout: 60000 },
+        { timeout: apiTimeoutMs },
       )
       await db.outbox.delete(item.id)
     } catch (err) {
