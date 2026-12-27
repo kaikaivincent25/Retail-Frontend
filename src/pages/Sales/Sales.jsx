@@ -78,6 +78,7 @@ function Sales() {
   const [closingModalOpen, setClosingModalOpen] = useState(false);
   const [keyboardHelpOpen, setKeyboardHelpOpen] = useState(false);
   const [cartPanelInView, setCartPanelInView] = useState(false);
+  const [lastAddedVariantId, setLastAddedVariantId] = useState(null);
   const saleCompleteButtonRef = useRef(null);
   const [clock, setClock] = useState(() => new Date());
 
@@ -277,10 +278,10 @@ function Sales() {
   }, [session, viewMode, searchQuery, showToast]);
 
   useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(null), 4000);
+    if (!lastAddedVariantId) return undefined;
+    const timer = setTimeout(() => setLastAddedVariantId(null), 1200);
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [lastAddedVariantId]);
 
   useEffect(() => {
     const panel = cartPanelRef.current;
@@ -372,6 +373,8 @@ function Sales() {
       }
       return [...prev, { variant, quantity: 1 }];
     });
+    setLastAddedVariantId(variant.variant_id);
+    setMessage({ type: "success", text: `${variant.product_name} added to the order.` });
   }
 
   function addBulkItem(variant, amount) {
@@ -395,6 +398,8 @@ function Sales() {
       }
       return [...prev, { variant, quantity: amount }];
     });
+    setLastAddedVariantId(variant.variant_id);
+    setMessage({ type: "success", text: `${variant.product_name} added to the order.` });
     setBulkPromptVariant(null);
     setBulkAmountInput("");
   }
@@ -430,14 +435,24 @@ function Sales() {
       }
       return [...prev, { variant, quantity: preset.amount }];
     });
+    setLastAddedVariantId(variant.variant_id);
+    setMessage({ type: "success", text: `${variant.product_name} added to the order.` });
     setBulkPresetVariant(null);
   }
 
   function handleSearchChange(value) {
     setSearchQuery(value);
+    setSelectedCategory("all");
     if (value && viewMode !== "all") {
       setViewMode("all");
     }
+  }
+
+  function clearProductFilters() {
+    setSearchQuery("");
+    setSelectedCategory("all");
+    setViewMode("recommended");
+    requestAnimationFrame(() => searchInputRef.current?.focus());
   }
 
   function scrollCategoryRail(direction) {
@@ -706,7 +721,13 @@ function Sales() {
   }
 
   if (session === undefined) {
-    return <div className="sales-page">Loading...</div>;
+    return (
+      <div className="sales-page sales-loading" aria-busy="true" aria-label="Loading sales screen">
+        <div className="sales-loading-heading" />
+        <div className="sales-loading-panel" />
+        <div className="sales-loading-panel sales-loading-cart" />
+      </div>
+    );
   }
 
   if (session === null) {
@@ -791,16 +812,21 @@ function Sales() {
               All Items
             </button>
           </div>
-          <input
-            ref={searchInputRef}
-            type="text"
-            className="product-search-input"
-            placeholder="Type a product name to find it... (F2)"
-            aria-label="Search products"
-            aria-keyshortcuts="F2"
-            value={searchQuery}
-            onChange={(e) => handleSearchChange(e.target.value)}
-          />
+          <div className="product-search-wrap">
+            <input
+              ref={searchInputRef}
+              type="search"
+              className="product-search-input"
+              placeholder="Search products… (F2)"
+              aria-label="Search products"
+              aria-keyshortcuts="F2"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+            />
+            {searchQuery && (
+              <button type="button" className="clear-search-button" onClick={clearProductFilters} aria-label="Clear product search">×</button>
+            )}
+          </div>
         </div>
 
         {categoryOptions.length > 0 && (
@@ -851,7 +877,12 @@ function Sales() {
           </div>
         )}
 
-        {message && <div className={`sale-message ${message.type}`} role="status" aria-live="polite">{message.text}</div>}
+        {message && (
+          <div className={`sale-message ${message.type}`} role="status" aria-live="polite">
+            <span>{message.text}</span>
+            <button type="button" onClick={() => setMessage(null)} aria-label="Dismiss message">×</button>
+          </div>
+        )}
 
         <div className="sales-catalogue-hint">
           {viewMode === "recommended"
@@ -904,6 +935,11 @@ function Sales() {
                 </span>
               )}
               {item.quantity_in_stock === 0 && <span className="tile-badge out">out of stock</span>}
+              {item.quantity_in_stock > 0 && (
+                <span className={`tile-action${lastAddedVariantId === item.variant_id ? " added" : ""}`}>
+                  {lastAddedVariantId === item.variant_id ? "Added ✓" : "Add to order +"}
+                </span>
+              )}
             </button>
           ))}
         </div>
