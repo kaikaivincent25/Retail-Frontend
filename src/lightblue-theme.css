@@ -1,0 +1,279 @@
+/*
+ * Light-blue visual theme
+ * Kept as a final layer so legacy page styles inherit the same palette
+ * without changing application behaviour or backend integration.
+ */
+:root {
+  color-scheme: light;
+
+  --color-primary: #2f6f9f;
+  --color-primary-hover: #245a84;
+  --color-primary-soft: #e8f2fa;
+  --brand: var(--color-primary);
+  --brand-strong: var(--color-primary-hover);
+  --brand-soft: var(--color-primary-soft);
+
+  --color-navy-900: #17324d;
+  --color-navy-800: #214765;
+  --color-navy-700: #2b5d7f;
+  --navy: var(--color-navy-800);
+  --ink: #263d52;
+  --muted: #60778b;
+
+  --surface: #ffffff;
+  --surface-raised: #fbfdff;
+  --surface-inset: #f1f7fb;
+  --surface-deep: #e4eff7;
+  --canvas: #f5f9fc;
+  --line: #d7e5ef;
+  --line-soft: #e9f1f6;
+  --line-strong: #b9d0df;
+
+  --font-ui: "Times New Roman", Times, serif;
+  --font-heading: "Times New Roman", Times, serif;
+  --sans: var(--font-ui);
+  --heading: var(--font-heading);
+  --focus-ring: #6ca9d1;
+}
+
+html,
+body,
+#root,
+.app-layout,
+.app-content {
+  color: var(--ink) !important;
+  background: var(--canvas) !important;
+  font-family: var(--font-ui) !important;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.app-content h1,
+.app-content h2,
+.app-content h3,
+.app-content h4,
+.app-content h5,
+.app-content h6 {
+  color: var(--navy) !important;
+  font-family: var(--font-heading) !important;
+}
+
+.app-content {
+  background-image: linear-gradient(180deg, #f8fbfe 0%, var(--canvas) 180px) !important;
+}
+
+/* Quiet, white surfaces keep light blue as an accent rather than a wash. */
+.app-content .summary-card,
+.app-content .inventory-panel,
+.app-content .dashboard-section,
+.app-content .expenses-summary,
+.app-content .expenses-form-panel,
+.app-content .expenses-list-panel,
+.app-content .cash-deposit-panel,
+.app-content .activity-panel,
+.app-content .staff-panel,
+.app-content .reports-panel,
+.app-content .profile-card,
+.app-content .history-panel,
+.app-content .sales-grid-panel,
+.app-content .cart-panel,
+.app-content .product-card,
+.app-content .new-product-form,
+.app-content .dashboard-link-card,
+.app-content .modal-card,
+.app-content .bulk-prompt-card,
+.app-content [role="dialog"],
+.app-content .modal,
+.app-content .modal-content,
+.app-content .dialog,
+.app-content .dialog-content {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 5px 18px rgba(43, 93, 127, 0.07) !important;
+}
+
+.app-content table thead,
+.app-content table th,
+.app-content .top-products-table thead,
+.app-content .top-products-table th,
+.app-content .inventory-table thead,
+.app-content .sales-table thead,
+.app-content .sessions-table thead,
+.app-content .variants-table thead,
+.app-content .cashier-dashboard-table th {
+  background: #edf5fa !important;
+  color: var(--muted) !important;
+}
+
+.app-content tbody tr:hover {
+  background: #f2f8fc !important;
+}
+
+.app-content input:not([type="checkbox"]):not([type="radio"]),
+.app-content select,
+.app-content textarea {
+  background: #ffffff !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+.app-content input:not([type="checkbox"]):not([type="radio"]):focus,
+.app-content select:focus,
+.app-content textarea:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(47, 111, 159, 0.16) !important;
+}
+
+/* The sidebar is light and structured; blue appears in active states only. */
+.sidebar.sidebar--modern,
+.sidebar {
+  color: var(--ink) !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-right-color: var(--line) !important;
+  box-shadow: 4px 0 18px rgba(43, 93, 127, 0.06) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand,
+.sidebar .sidebar-brand {
+  border-bottom-color: var(--line) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand-logo,
+.sidebar .sidebar-brand-logo,
+.brand-mark,
+.preview-brand-mark {
+  background: linear-gradient(145deg, #6ca9d1, #2f6f9f) !important;
+  box-shadow: 0 6px 14px rgba(47, 111, 159, 0.2) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand-name,
+.sidebar.sidebar--modern .sidebar-user-name,
+.sidebar .sidebar-brand-name,
+.sidebar .sidebar-user-name {
+  color: var(--navy) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-brand-caption,
+.sidebar.sidebar--modern .sidebar-section-label,
+.sidebar.sidebar--modern .sidebar-user-role,
+.sidebar.sidebar--modern .sidebar-footer,
+.sidebar .sidebar-brand-caption,
+.sidebar .sidebar-section-label,
+.sidebar .sidebar-user-role,
+.sidebar .sidebar-footer {
+  color: var(--muted) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-toggle,
+.sidebar .sidebar-toggle {
+  border-color: var(--line) !important;
+  background: #f5f9fc !important;
+  color: var(--brand-strong) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link,
+.sidebar .sidebar-link {
+  color: var(--muted) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link:hover,
+.sidebar .sidebar-link:hover {
+  border-color: #c7deed !important;
+  background: #f0f7fc !important;
+  color: var(--brand-strong) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active,
+.sidebar .sidebar-link.active {
+  border-color: #c4dcec !important;
+  background: var(--brand-soft) !important;
+  color: var(--brand-strong) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active::before,
+.sidebar.sidebar--modern .sidebar-link.active .sidebar-active-indicator,
+.sidebar .sidebar-link.active::before,
+.sidebar .sidebar-link.active .sidebar-active-indicator {
+  background: var(--brand) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-link.active .sidebar-link-icon,
+.sidebar .sidebar-link.active .sidebar-link-icon {
+  color: var(--brand) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-bottom,
+.sidebar .sidebar-bottom {
+  border-top-color: var(--line) !important;
+}
+
+.sidebar.sidebar--modern .sidebar-user,
+.sidebar .sidebar-user {
+  border-color: var(--line) !important;
+  background: #f5f9fc !important;
+}
+
+.sidebar.sidebar--modern .sidebar-user-avatar,
+.sidebar .sidebar-user-avatar {
+  border-color: #c7deed !important;
+  background: #e8f2fa !important;
+  color: var(--brand-strong) !important;
+}
+
+.workspace-navigation {
+  background: #ffffff !important;
+  border-bottom-color: var(--line) !important;
+  box-shadow: 0 3px 12px rgba(43, 93, 127, 0.05) !important;
+}
+
+.landing-page,
+.login-page,
+.signup-page,
+.platform-login-page,
+.platform-dashboard-page,
+.public-shop-page {
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+}
+
+.landing-cta-primary,
+.signup-submit,
+.login-submit,
+.platform-login-submit,
+.new-product-form button,
+.new-variant-form button,
+.app-content .primary-button,
+.app-content .btn-primary,
+.app-content .button-primary,
+.app-content [data-variant="primary"] {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+}
+
+.landing-cta-primary:hover,
+.signup-submit:hover:not(:disabled),
+.login-submit:hover,
+.platform-login-submit:hover,
+.new-product-form button:hover,
+.new-variant-form button:hover,
+.app-content .primary-button:hover,
+.app-content .btn-primary:hover,
+.app-content .button-primary:hover,
+.app-content [data-variant="primary"]:hover {
+  background: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
+}
